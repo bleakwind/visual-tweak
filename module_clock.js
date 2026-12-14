@@ -1,7 +1,7 @@
 /* vim: set expandtab tabstop=4 softtabstop=4 shiftwidth=4: */
 /**
  * +-------------------------------------------------------------------------+
- * | $Id: module_clock.js 2026-10-26 15:21:32 Bleakwind Exp $                |
+ * | $Id: module_clock.js 2026-12-15 05:01:28 Bleakwind Exp $                |
  * +-------------------------------------------------------------------------+
  * | Copyright (c) 2008-2026 Bleakwind(Rick Wu).                             |
  * +-------------------------------------------------------------------------+
@@ -21,11 +21,9 @@ export class ModuleClock {
     /**
      * @brief Constructor, store settings reference and init state
      * @param settings GSettings instance
-     * @param panel Shell main panel
      */
-    constructor(settings, panel) {
+    constructor(settings) {
         this._settings = settings;
-        this._panel = panel;
 
         this._clockTimeoutId = null;
         this._clockLabel = null;

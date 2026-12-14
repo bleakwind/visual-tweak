@@ -1,7 +1,7 @@
 /* vim: set expandtab tabstop=4 softtabstop=4 shiftwidth=4: */
 /**
  * +-------------------------------------------------------------------------+
- * | $Id: module_panel.js 2026-10-26 15:21:52 Bleakwind Exp $                |
+ * | $Id: module_panel.js 2026-12-15 02:56:33 Bleakwind Exp $                |
  * +-------------------------------------------------------------------------+
  * | Copyright (c) 2008-2026 Bleakwind(Rick Wu).                             |
  * +-------------------------------------------------------------------------+
@@ -21,13 +21,11 @@ export class ModulePanel {
     /**
      * @brief Constructor, store settings and panel references
      * @param settings GSettings instance
-     * @param panel Shell main panel
      */
-    constructor(settings, panel) {
+    constructor(settings) {
         this._settings = settings;
-        this._panel = panel;
-
         this._childAddedIds = new Map();
+        this._panelChildId = null;
         this._settingsChangedId = null;
         this._idleSourceIds = new Set();
     }
@@ -41,7 +39,7 @@ export class ModulePanel {
         });
 
         this.apply();
-        this._connectChild(this._panel);
+        this._connectArea();
     }
 
     /**
@@ -75,6 +73,87 @@ export class ModulePanel {
      */
     onOverviewHidden() {
         this.apply();
+        this._connectArea();
+    }
+
+    /**
+     * @brief Discover direct child containers of Main.panel and watch both levels
+     */
+    _connectArea() {
+        if (!Main.panel) {
+            return;
+        }
+
+        if (!this._panelChildId) {
+            this._panelChildId = Main.panel.connect('child-added', () => {
+                this._addIdle(() => {
+                    this._connectArea();
+                    this.apply();
+                });
+            });
+        }
+
+        const boxes = Main.panel.get_children ? Main.panel.get_children() : [];
+        const current = new Set(boxes);
+
+        if (this._childAddedIds) {
+            for (const [box, id] of this._childAddedIds) {
+                if (!current.has(box)) {
+                    try {
+                        box.disconnect(id);
+                    } catch (e) {
+                        logError(e, 'VisualTweak: disconnect removed box child-added');
+                    }
+                    this._childAddedIds.delete(box);
+                }
+            }
+        }
+
+        for (const box of boxes) {
+            if (!box || this._childAddedIds.has(box)) {
+                continue;
+            }
+            const id = box.connect('child-added', () => {
+                this._addIdle(() => {
+                    this.apply();
+                });
+            });
+            this._childAddedIds.set(box, id);
+        }
+    }
+
+    /**
+     * @brief Collect foreground labels/icons and workspace dots from Main.panel.statusArea
+     * @return Object with items and dots arrays
+     */
+    _collectPanelActors() {
+        const items = [];
+        const dots = [];
+
+        const visit = (actor) => {
+            if (!actor) {
+                return;
+            }
+            if (actor instanceof St.Label || actor instanceof St.Icon) {
+                items.push(actor);
+            }
+            if (actor.has_style_class_name &&
+                actor.has_style_class_name('workspace-dot')) {
+                dots.push(actor);
+            }
+            const children = actor.get_children ? actor.get_children() : [];
+            for (const child of children) {
+                visit(child);
+            }
+        };
+
+        const area = Main.panel.statusArea;
+        if (area) {
+            for (const key of Object.keys(area)) {
+                visit(area[key]);
+            }
+        }
+        return { items, dots };
     }
 
     /**
@@ -101,51 +180,62 @@ export class ModulePanel {
         const fgcolor_enable = this._settings.get_boolean('panel-fgcolor-enable');
         const fgcolor_color = fgcolor_enable ? this._settings.get_string('panel-fgcolor-color') : '#ffffff';
 
+        const { items, dots } = this._collectPanelActors();
+
         if (fgcolor_enable) {
-            this._applyText(fgcolor_color);
-            this._applyWorkspace(fgcolor_color);
+            this._applyText(items, fgcolor_color);
+            this._applyWorkspace(dots, fgcolor_color);
         } else {
-            this._clearText();
-            this._clearWorkspace();
+            this._clearText(items);
+            this._clearWorkspace(dots);
         }
 
         this._applyBackground(bgcolor_color, background_opacity);
-        this._connectChild(this._panel);
     }
 
     /**
      * @brief Clear all panel custom styles
      */
     _clear() {
+        const { items, dots } = this._collectPanelActors();
         this._clearBackground();
-        this._clearText();
-        this._clearWorkspace();
+        this._clearText(items);
+        this._clearWorkspace(dots);
     }
 
     /**
-     * @brief Apply the rgba background style to the panel
+     * @brief Apply the dynamic panel background as an inline style
      * @param colorHex Hex color string
      * @param opacity Opacity value between 0 and 1
      */
     _applyBackground(colorHex, opacity) {
         const { r, g, b } = this._hexToRgb(colorHex);
-        const style = `background-color: rgba(${r}, ${g}, ${b}, ${opacity});`;
-        this._panel.set_style(style);
+        Main.panel.add_style_class_name('visual-tweak-panel');
+        Main.panel.set_style(`background-color: rgba(${r}, ${g}, ${b}, ${opacity});`);
     }
 
     /**
-     * @brief Clear the panel background style
+     * @brief Remove the custom style class and clear the inline background
      */
     _clearBackground() {
-        this._panel.set_style(null);
+        Main.panel.remove_style_class_name('visual-tweak-panel');
+        const style = Main.panel.get_style();
+        if (style) {
+            const cleaned = style
+                .split(';')
+                .map(s => s.trim())
+                .filter(s => s && !s.startsWith('background-color'))
+                .join('; ');
+            Main.panel.set_style(cleaned || null);
+        }
     }
 
     /**
-     * @brief Apply the text color to all labels and icons in the panel
+     * @brief Apply the text color to collected labels and icons
+     * @param elements Collected St.Label / St.Icon actors
      * @param fgColor Hex color string
      */
-    _applyText(fgColor) {
-        const elements = this._findText();
+    _applyText(elements, fgColor) {
         const style = `color: ${fgColor};`;
         for (const element of elements) {
             element.set_style(style);
@@ -153,43 +243,21 @@ export class ModulePanel {
     }
 
     /**
-     * @brief Clear the text color style of all labels and icons
+     * @brief Clear the text color style of collected labels and icons
+     * @param elements Collected St.Label / St.Icon actors
      */
-    _clearText() {
-        const elements = this._findText();
+    _clearText(elements) {
         for (const element of elements) {
             element.set_style(null);
         }
     }
 
     /**
-     * @brief Recursively collect all St.Label and St.Icon actors in the panel
-     * @return Array of found actors
-     */
-    _findText() {
-        const result = [];
-        const visit = (actor) => {
-            if (!actor) {
-                return;
-            }
-            if (actor instanceof St.Label || actor instanceof St.Icon) {
-                result.push(actor);
-            }
-            const children = actor.get_children ? actor.get_children() : [];
-            for (const child of children) {
-                visit(child);
-            }
-        };
-        visit(this._panel);
-        return result;
-    }
-
-    /**
-     * @brief Apply the color to all workspace dots
+     * @brief Apply the color to collected workspace dots
+     * @param dots Collected workspace-dot actors
      * @param fgColor Hex color string
      */
-    _applyWorkspace(fgColor) {
-        const dots = this._findWorkspace();
+    _applyWorkspace(dots, fgColor) {
         const style = `background-color: ${fgColor};`;
         for (const dot of dots) {
             dot.set_style(style);
@@ -197,80 +265,13 @@ export class ModulePanel {
     }
 
     /**
-     * @brief Clear the style of all workspace dots
+     * @brief Clear the style of collected workspace dots
+     * @param dots Collected workspace-dot actors
      */
-    _clearWorkspace() {
-        const dots = this._findWorkspace();
+    _clearWorkspace(dots) {
         for (const dot of dots) {
             dot.set_style(null);
         }
-    }
-
-    /**
-     * @brief Recursively collect all workspace-dot actors in the panel
-     * @return Array of found actors
-     */
-    _findWorkspace() {
-        const result = [];
-        const visit = (actor) => {
-            if (!actor) {
-                return;
-            }
-            if (actor.has_style_class_name &&
-                actor.has_style_class_name('workspace-dot')) {
-                result.push(actor);
-            }
-            const children = actor.get_children ? actor.get_children() : [];
-            for (const child of children) {
-                visit(child);
-            }
-        };
-        visit(this._panel);
-        return result;
-    }
-
-    /**
-     * @brief Recursively connect the child-added signal so newly added children get styled
-     * @param actor The actor to attach the signal to
-     */
-    _connectChild(actor) {
-        if (!actor) {
-            return;
-        }
-
-        if (this._childAddedIds.has(actor)) {
-            return;
-        }
-
-        const id = actor.connect('child-added', () => {
-            this._addIdle(() => {
-                this.apply();
-            });
-        });
-        this._childAddedIds.set(actor, id);
-
-        const children = actor.get_children ? actor.get_children() : [];
-        for (const child of children) {
-            this._connectChild(child);
-        }
-    }
-
-    /**
-     * @brief Disconnect all recorded child-added signals
-     */
-    _disconnChild() {
-        if (!this._childAddedIds) {
-            return;
-        }
-        for (const [actor, id] of this._childAddedIds) {
-            try {
-                actor.disconnect(id);
-            } catch (e) {
-                logError(e, 'VisualTweak: disconnect child-added signal');
-            }
-        }
-        this._childAddedIds.clear();
-        this._childAddedIds = null;
     }
 
     /**
@@ -292,6 +293,31 @@ export class ModulePanel {
     }
 
     /**
+     * @brief Disconnect all child-added signals that were connected
+     */
+    _disconnArea() {
+        if (this._panelChildId && Main.panel) {
+            try {
+                Main.panel.disconnect(this._panelChildId);
+            } catch (e) {
+                logError(e, 'VisualTweak: disconnect panel child-added');
+            }
+            this._panelChildId = null;
+        }
+
+        if (this._childAddedIds) {
+            for (const [box, id] of this._childAddedIds) {
+                try {
+                    box.disconnect(id);
+                } catch (e) {
+                    logError(e, 'VisualTweak: disconnect box child-added');
+                }
+            }
+            this._childAddedIds.clear();
+        }
+    }
+
+    /**
      * @brief Disconnect signals, clear styles and release resources
      */
     disable() {
@@ -308,10 +334,10 @@ export class ModulePanel {
             this._idleSourceIds = null;
         }
 
-        this._disconnChild();
+        this._disconnArea();
         this._clear();
 
+        this._childAddedIds = null;
         this._settings = null;
-        this._panel = null;
     }
 }

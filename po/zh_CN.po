@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-26 15:29+0800\n"
-"PO-Revision-Date: 2026-11-26 19:16+0800\n"
+"POT-Creation-Date: 2026-12-15 05:12+0800\n"
+"PO-Revision-Date: 2026-12-15 05:16+0800\n"
 "Last-Translator: Rick Wu <bleakwind@qq.com>\n"
 "Language-Team: Chinese (simplified) <i18n-zh@googlegroups.com>\n"
 "Language: zh_CN\n"
@@ -16,17 +16,17 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: prefs.js:32 prefs.js:72 prefs.js:618
+#: prefs.js:32 prefs.js:72
 msgid "Visual Tweak"
 msgstr "Visual Tweak"
 
 #: prefs.js:87
-msgid "Panel Beautify"
-msgstr "面板美化"
+msgid "Panel Beautify:"
+msgstr "面板美化:"
 
 #: prefs.js:88
-msgid "Control whether the panel beautification is enabled"
-msgstr "控制是否启用面板美化"
+msgid "Configure some panel beautification effects"
+msgstr "配置面板美化的一些效果"
 
 #: prefs.js:92
 msgid "Enable Panel Beautify"
@@ -78,15 +78,15 @@ msgstr "面板文字颜色，十六进制格式，例如 #ffffff 或 #ececec"
 
 #: prefs.js:150
 msgid "Panel"
-msgstr "面板"
+msgstr "面板美化"
 
 #: prefs.js:156
-msgid "Window Effects"
-msgstr "窗口效果"
+msgid "Window Effects:"
+msgstr "窗口效果:"
 
 #: prefs.js:157
-msgid "Control window display effects"
-msgstr "控制窗口显示效果"
+msgid "Configure some window operation effects"
+msgstr "配置窗口操作的一些效果"
 
 #: prefs.js:161
 msgid "Enable Window Open Effect"
@@ -170,23 +170,23 @@ msgstr "选择窗口还原动画效果"
 
 #: prefs.js:349
 msgid "Window"
-msgstr "窗口"
+msgstr "窗口效果"
 
-#: prefs.js:355 prefs.js:467
-msgid "Dock"
-msgstr "Dock"
+#: prefs.js:355
+msgid "Dock Settings:"
+msgstr "Dock配置:"
 
 #: prefs.js:356
-msgid "A bottom dock that appears when the pointer touches the bottom edge"
-msgstr "鼠标触碰屏幕底边时底部显示Dock"
+msgid "Show the dock when the pointer touches the bottom edge of the screen"
+msgstr "鼠标触碰屏幕底边时显示Dock"
 
 #: prefs.js:360
 msgid "Enable Dock"
 msgstr "打开Dock"
 
 #: prefs.js:361
-msgid "When enabled, show a dock at the bottom of the screen that appears when the pointer touches the bottom edge"
-msgstr "启用后，当鼠标触碰屏幕底边时，屏幕底部会显示Dock"
+msgid "When enabled, the dock is shown when the pointer touches the bottom edge of the screen"
+msgstr "启用后，当鼠标触碰屏幕底边时会显示Dock"
 
 #: prefs.js:368
 msgid "Dock Icon Size"
@@ -212,9 +212,13 @@ msgstr "Dock背景透明度"
 msgid "Opacity of the dock background, 0 = fully transparent, 100 = fully opaque"
 msgstr "Dock背景的透明度，0 = 全透明，100 = 完全不透明"
 
-#: prefs.js:473 prefs.js:485
-msgid "Clock Format"
-msgstr "时钟定制"
+#: prefs.js:467
+msgid "Dock"
+msgstr "Dock配置"
+
+#: prefs.js:473
+msgid "Clock Format:"
+msgstr "时钟定制:"
 
 #: prefs.js:474
 msgid "Customize the format of the panel clock"
@@ -227,6 +231,10 @@ msgstr "打开时钟定制"
 #: prefs.js:479
 msgid "When enabled, the panel clock uses the custom format specified"
 msgstr "启用后，面板时钟将使用指定的自定义格式"
+
+#: prefs.js:485
+msgid "Clock Format"
+msgstr "时钟格式"
 
 #: prefs.js:486
 msgid "Custom clock format using strftime-style specifiers, e.g. %Y-%m-%d %H:%M or %H:%M:%S"
@@ -330,19 +338,43 @@ msgstr "格式符"
 
 #: prefs.js:612
 msgid "Clock"
-msgstr "时钟"
+msgstr "时钟定制"
+
+#: prefs.js:618
+msgid "Appmenu Settings:"
+msgstr "应用菜单:"
 
 #: prefs.js:619
-msgid "Configure some display effects of GNOME Shell"
-msgstr "配置 GNOME Shell 的一些显示效果"
+msgid "Show the application menu button in the top panel"
+msgstr "在顶部面板显示应用菜单按钮"
 
 #: prefs.js:623
+msgid "Enable Appmenu"
+msgstr "打开应用菜单"
+
+#: prefs.js:624
+msgid "When enabled, show the application menu button in the top panel"
+msgstr "启用后，在顶部面板显示应用菜单按钮"
+
+#: prefs.js:630
+msgid "Appmenu"
+msgstr "应用菜单"
+
+#: prefs.js:636
+msgid "About Extension:"
+msgstr "关于扩展:"
+
+#: prefs.js:637
+msgid "Visual Tweak customizes some display effects of GNOME Shell"
+msgstr "Visual Tweak 可定制 GNOME Shell 的一些显示效果"
+
+#: prefs.js:641
 msgid "Homepage"
 msgstr "主页"
 
-#: prefs.js:632
+#: prefs.js:650
 msgid "About"
-msgstr "关于"
+msgstr "关于扩展"
 
 #: module_dock.js:1236 module_dock.js:3339
 msgid "New Window"
@@ -379,3 +411,11 @@ msgstr "(无标题窗口)"
 #: module_dock.js:3728
 msgid "[No Thumbnail]"
 msgstr "[无缩略图]"
+
+#: module_appmenu.js:70
+msgid "Apps"
+msgstr "应用"
+
+#: module_appmenu.js:250
+msgid "Favorites"
+msgstr "收藏"

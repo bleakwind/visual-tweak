@@ -1,17 +1,31 @@
-/* ====== visual-tweak-dock-bar ====== */
+/* ========================================================================
+ * visual-tweak-panel
+ * ======================================================================== */
+.visual-tweak-panel {
+    background-color: rgba(0, 0, 0, 0.3);
+}
+.visual-tweak-panel .panel-button:hover {
+    background-color: rgba(255, 255, 255, 0.3);
+}
+.visual-tweak-panel .panel-button:active,
+.visual-tweak-panel .panel-button:checked {
+    background-color: rgba(255, 255, 255, 0.5);
+}
+
+/* ========================================================================
+ * visual-tweak-dock-bar
+ * ======================================================================== */
 .visual-tweak-dock-bar {
     padding: 4px 8px;
     spacing: 4px;
     background-color: rgba(0, 0, 0, 0.5);
     border-radius: 12px;
 }
-
 .visual-tweak-dock-bar .dock-bar-separator {
     width: 1px;
     background-color: rgba(255, 255, 255, 0.2);
     margin: 12px 2px;
 }
-
 .visual-tweak-dock-bar .dock-bar-sabtn {
     padding: 0px;
     border-radius: 10px;
@@ -22,7 +36,6 @@
 .visual-tweak-dock-bar .dock-bar-saico {
     color: #ffffff;
 }
-
 .visual-tweak-dock-bar .dock-bar-itembox {
     margin: 0 0px;
     border-radius: 10px;
@@ -30,16 +43,13 @@
 .visual-tweak-dock-bar .dock-bar-itembox:hover {
     background-color: rgba(255, 255, 255, 0.15);
 }
-
 .visual-tweak-dock-bar .dock-bar-appbtn {
     padding: 0px;
     border-radius: 10px;
 }
-
 .visual-tweak-dock-bar .dock-bar-appico {
     color: inherit;
 }
-
 .visual-tweak-dock-bar .dock-bar-dotbox {
     spacing: 3px;
 }
@@ -50,18 +60,22 @@
     background-color: #ffffff;
 }
 
-/* ====== visual-tweak-dock-label ====== */
+/* ========================================================================
+ * visual-tweak-dock-label
+ * ======================================================================== */
 .visual-tweak-dock-label {
     font-size: 0.9em;
     color: #ffffff;
-    background-color: rgba(0, 0, 0, 0.75);
-    border-radius: 6px;
+    background-color: rgba(0, 0, 0, 0.6);
+    border-radius: 8px;
     padding: 4px 10px;
     margin-bottom: 8px;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
 }
 
-/* ====== visual-tweak-dock-menu ====== */
+/* ========================================================================
+ * visual-tweak-dock-menu
+ * ======================================================================== */
 .visual-tweak-dock-menu {
     min-width: 0;
 }
@@ -73,13 +87,16 @@
 .visual-tweak-dock-menu .dock-menu-item {
     border: none;
     box-shadow: none;
+    border-radius: 8px;
 }
 .visual-tweak-dock-menu .dock-menu-item:hover {
     background-color: rgba(0, 0, 0, 0.3);
 }
 .visual-tweak-dock-menu .dock-menu-winlist {
+    border: none;
+    box-shadow: none;
+    border-radius: 8px;
     background-color: rgba(0, 0, 0, 0.1);
-    border-radius: 6px;
 }
 .visual-tweak-dock-menu .dock-menu-winlist:hover {
     background-color: rgba(0, 0, 0, 0.3);
@@ -94,4 +111,64 @@
 }
 .visual-tweak-dock-menu .dock-menu-closebtn .dock-menu-closeico {
     color: #000000;
+}
+
+/* ========================================================================
+ * visual-tweak-appmenu
+ * ======================================================================== */
+.visual-tweak-appmenu .popup-menu-content {
+    padding: 10px;
+}
+.visual-tweak-appmenu .appmenu-main-box {
+    spacing: 8px;
+}
+.visual-tweak-appmenu .appmenu-category-scroll {
+    width: 12em;
+    height: 100%;
+}
+.visual-tweak-appmenu .appmenu-category-box {
+    spacing: 2px;
+}
+.visual-tweak-appmenu .appmenu-applist-scroll {
+    min-width: 26em;
+}
+.visual-tweak-appmenu .appmenu-applist-box {
+    spacing: 2px;
+}
+.visual-tweak-appmenu .appmenu-category-button {
+    border-radius: 8px;
+    border: none;
+    box-shadow: none;
+    height: 32px;
+    padding: 0 10px;
+}
+.visual-tweak-appmenu .appmenu-category-button:hover,
+.visual-tweak-appmenu .appmenu-category-button:active {
+    background-color: rgba(0, 0, 0, 0.3);
+}
+.visual-tweak-appmenu .appmenu-applist-item {
+    border-radius: 8px;
+    border: none;
+    box-shadow: none;
+    height: 44px;
+    padding: 0 8px;
+}
+.visual-tweak-appmenu .appmenu-applist-item:hover {
+    background-color: rgba(0, 0, 0, 0.3);
+}
+.visual-tweak-appmenu .appmenu-applist-inner {
+    spacing: 12px;
+}
+.visual-tweak-appmenu .appmenu-applist-icon {
+    icon-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+    border: 0px;
+}
+.visual-tweak-appmenu .appmenu-applist-label {
+    text-align: left;
+    font-size: 1.05em;
+}
+.visual-tweak-appmenu .appmenu-applist-separator {
+    background-color: rgba(0, 0, 0, 0.3);
+    min-height: 1px;
+    margin: 6px 0;
 }

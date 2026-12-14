@@ -1,7 +1,7 @@
 /* vim: set expandtab tabstop=4 softtabstop=4 shiftwidth=4: */
 /**
  * +-------------------------------------------------------------------------+
- * | $Id: module_dock.js 2026-11-26 15:29:26 Bleakwind Exp $                 |
+ * | $Id: module_dock.js 2026-12-12 17:01:12 Bleakwind Exp $                 |
  * +-------------------------------------------------------------------------+
  * | Copyright (c) 2008-2026 Bleakwind(Rick Wu).                             |
  * +-------------------------------------------------------------------------+
@@ -64,7 +64,7 @@ const MENU_CONTENT_PADDING_B = 10;
 const MENU_CONTENT_ITEM_GAP = 10;
 const MENU_CONTENT_ITEM_PADDING = 10;
 const MENU_POPUP_BG_COLOR = 'rgb(255,255,255)';
-const MENU_POPUP_BOX_SHADOW = '0 4px 12px rgba(0, 0, 0, 0.25)';
+const MENU_POPUP_BOX_SHADOW = '0 4px 12px rgba(0, 0, 0, 0.2)';
 const MENU_POPUP_SEPARATOR_COLOR = 'rgba(0, 0, 0, 0.2)';
 
 const TRASH_SCHEME = 'trash://';
@@ -3726,7 +3726,7 @@ export class ModuleDock {
         } else {
             const phLabel = new St.Label({
                 text: _('[No Thumbnail]'),
-                style: 'font-size: 0.8em; color: rgba(255,255,255,0.7);',
+                style: 'font-size: 0.8em; color: rgba(255,255,255,0.8);',
             });
             thumbBox.set_child(phLabel);
         }

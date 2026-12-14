@@ -1,7 +1,7 @@
 /* vim: set expandtab tabstop=4 softtabstop=4 shiftwidth=4: */
 /**
  * +-------------------------------------------------------------------------+
- * | $Id: prefs.js 2026-10-27 10:14:15 Bleakwind Exp $                       |
+ * | $Id: prefs.js 2026-12-15 05:12:56 Bleakwind Exp $                       |
  * +-------------------------------------------------------------------------+
  * | Copyright (c) 2008-2026 Bleakwind(Rick Wu).                             |
  * +-------------------------------------------------------------------------+
@@ -84,8 +84,8 @@ export default class VisualTweakPreferences extends ExtensionPreferences {
         // panel begin
         const panelPage = new Adw.PreferencesPage();
         const panelGroup = new Adw.PreferencesGroup({
-            title: _('Panel Beautify'),
-            description: _('Control whether the panel beautification is enabled'),
+            title: _('Panel Beautify:'),
+            description: _('Configure some panel beautification effects'),
         });
 
         const panelGlobalEnableRow = new Adw.SwitchRow({
@@ -153,8 +153,8 @@ export default class VisualTweakPreferences extends ExtensionPreferences {
         // window begin
         const windowPage = new Adw.PreferencesPage();
         const windowGroup = new Adw.PreferencesGroup({
-            title: _('Window Effects'),
-            description: _('Control window display effects'),
+            title: _('Window Effects:'),
+            description: _('Configure some window operation effects'),
         });
 
         const windowOpenEnableRow = new Adw.SwitchRow({
@@ -352,13 +352,13 @@ export default class VisualTweakPreferences extends ExtensionPreferences {
         // dock begin
         const dockPage = new Adw.PreferencesPage();
         const dockGroup = new Adw.PreferencesGroup({
-            title: _('Dock'),
-            description: _('A bottom dock that appears when the pointer touches the bottom edge'),
+            title: _('Dock Settings:'),
+            description: _('Show the dock when the pointer touches the bottom edge of the screen'),
         });
 
         const dockShowEnableRow = new Adw.SwitchRow({
             title: _('Enable Dock'),
-            subtitle: _('When enabled, show a dock at the bottom of the screen that appears when the pointer touches the bottom edge'),
+            subtitle: _('When enabled, the dock is shown when the pointer touches the bottom edge of the screen'),
         });
         settings.bind('dock-show-enable', dockShowEnableRow, 'active', Gio.SettingsBindFlags.DEFAULT);
         dockGroup.add(dockShowEnableRow);
@@ -470,7 +470,7 @@ export default class VisualTweakPreferences extends ExtensionPreferences {
         // clock begin
         const clockPage = new Adw.PreferencesPage();
         const clockGroup = new Adw.PreferencesGroup({
-            title: _('Clock Format'),
+            title: _('Clock Format:'),
             description: _('Customize the format of the panel clock'),
         });
 
@@ -612,11 +612,29 @@ export default class VisualTweakPreferences extends ExtensionPreferences {
         notebook.append_page(clockPage, new Gtk.Label({ label: _('Clock') }));
         // clock end
 
+        // appmenu begin
+        const appmenuPage = new Adw.PreferencesPage();
+        const appmenuGroup = new Adw.PreferencesGroup({
+            title: _('Appmenu Settings:'),
+            description: _('Show the application menu button in the top panel'),
+        });
+
+        const appmenuShowEnableRow = new Adw.SwitchRow({
+            title: _('Enable Appmenu'),
+            subtitle: _('When enabled, show the application menu button in the top panel'),
+        });
+        settings.bind('appmenu-show-enable', appmenuShowEnableRow, 'active', Gio.SettingsBindFlags.DEFAULT);
+        appmenuGroup.add(appmenuShowEnableRow);
+
+        appmenuPage.add(appmenuGroup);
+        notebook.append_page(appmenuPage, new Gtk.Label({ label: _('Appmenu') }));
+        // appmenu end
+
         // about begin
         const aboutPage = new Adw.PreferencesPage();
         const aboutGroup = new Adw.PreferencesGroup({
-            title: _('Visual Tweak'),
-            description: _('Configure some display effects of GNOME Shell'),
+            title: _('About Extension:'),
+            description: _('Visual Tweak customizes some display effects of GNOME Shell'),
         });
 
         const aboutWebsiteUrlRow = new Adw.ActionRow({

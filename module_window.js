@@ -1,7 +1,7 @@
 /* vim: set expandtab tabstop=4 softtabstop=4 shiftwidth=4: */
 /**
  * +-------------------------------------------------------------------------+
- * | $Id: module_window.js 2026-10-26 15:20:51 Bleakwind Exp $               |
+ * | $Id: module_window.js 2026-12-15 02:56:52 Bleakwind Exp $               |
  * +-------------------------------------------------------------------------+
  * | Copyright (c) 2008-2026 Bleakwind(Rick Wu).                             |
  * +-------------------------------------------------------------------------+
@@ -27,6 +27,7 @@ export class ModuleWindow {
      */
     constructor(settings) {
         this._settings = settings;
+
         this._openAnimations = new Map();
         this._openPending = new Set();
         this._closeAnimations = new Map();

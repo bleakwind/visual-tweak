@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-26 15:29+0800\n"
+"POT-Creation-Date: 2026-12-15 05:12+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,16 +17,16 @@ msgstr ""
 "Content-Type: text/plain; charset=CHARSET\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: prefs.js:32 prefs.js:72 prefs.js:618
+#: prefs.js:32 prefs.js:72
 msgid "Visual Tweak"
 msgstr ""
 
 #: prefs.js:87
-msgid "Panel Beautify"
+msgid "Panel Beautify:"
 msgstr ""
 
 #: prefs.js:88
-msgid "Control whether the panel beautification is enabled"
+msgid "Configure some panel beautification effects"
 msgstr ""
 
 #: prefs.js:92
@@ -82,11 +82,11 @@ msgid "Panel"
 msgstr ""
 
 #: prefs.js:156
-msgid "Window Effects"
+msgid "Window Effects:"
 msgstr ""
 
 #: prefs.js:157
-msgid "Control window display effects"
+msgid "Configure some window operation effects"
 msgstr ""
 
 #: prefs.js:161
@@ -173,12 +173,12 @@ msgstr ""
 msgid "Window"
 msgstr ""
 
-#: prefs.js:355 prefs.js:467
-msgid "Dock"
+#: prefs.js:355
+msgid "Dock Settings:"
 msgstr ""
 
 #: prefs.js:356
-msgid "A bottom dock that appears when the pointer touches the bottom edge"
+msgid "Show the dock when the pointer touches the bottom edge of the screen"
 msgstr ""
 
 #: prefs.js:360
@@ -186,7 +186,7 @@ msgid "Enable Dock"
 msgstr ""
 
 #: prefs.js:361
-msgid "When enabled, show a dock at the bottom of the screen that appears when the pointer touches the bottom edge"
+msgid "When enabled, the dock is shown when the pointer touches the bottom edge of the screen"
 msgstr ""
 
 #: prefs.js:368
@@ -213,8 +213,12 @@ msgstr ""
 msgid "Opacity of the dock background, 0 = fully transparent, 100 = fully opaque"
 msgstr ""
 
-#: prefs.js:473 prefs.js:485
-msgid "Clock Format"
+#: prefs.js:467
+msgid "Dock"
+msgstr ""
+
+#: prefs.js:473
+msgid "Clock Format:"
 msgstr ""
 
 #: prefs.js:474
@@ -227,6 +231,10 @@ msgstr ""
 
 #: prefs.js:479
 msgid "When enabled, the panel clock uses the custom format specified"
+msgstr ""
+
+#: prefs.js:485
+msgid "Clock Format"
 msgstr ""
 
 #: prefs.js:486
@@ -333,15 +341,39 @@ msgstr ""
 msgid "Clock"
 msgstr ""
 
+#: prefs.js:618
+msgid "Appmenu Settings:"
+msgstr ""
+
 #: prefs.js:619
-msgid "Configure some display effects of GNOME Shell"
+msgid "Show the application menu button in the top panel"
 msgstr ""
 
 #: prefs.js:623
+msgid "Enable Appmenu"
+msgstr ""
+
+#: prefs.js:624
+msgid "When enabled, show the application menu button in the top panel"
+msgstr ""
+
+#: prefs.js:630
+msgid "Appmenu"
+msgstr ""
+
+#: prefs.js:636
+msgid "About Extension:"
+msgstr ""
+
+#: prefs.js:637
+msgid "Visual Tweak customizes some display effects of GNOME Shell"
+msgstr ""
+
+#: prefs.js:641
 msgid "Homepage"
 msgstr ""
 
-#: prefs.js:632
+#: prefs.js:650
 msgid "About"
 msgstr ""
 
@@ -379,4 +411,12 @@ msgstr ""
 
 #: module_dock.js:3728
 msgid "[No Thumbnail]"
+msgstr ""
+
+#: module_appmenu.js:70
+msgid "Apps"
+msgstr ""
+
+#: module_appmenu.js:250
+msgid "Favorites"
 msgstr ""

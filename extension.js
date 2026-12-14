@@ -1,7 +1,7 @@
 /* vim: set expandtab tabstop=4 softtabstop=4 shiftwidth=4: */
 /**
  * +-------------------------------------------------------------------------+
- * | $Id: extension.js 2026-10-27 17:08:01 Bleakwind Exp $                   |
+ * | $Id: extension.js 2026-12-15 02:56:05 Bleakwind Exp $                   |
  * +-------------------------------------------------------------------------+
  * | Copyright (c) 2008-2026 Bleakwind(Rick Wu).                             |
  * +-------------------------------------------------------------------------+
@@ -20,6 +20,7 @@ import { ModulePanel } from './module_panel.js';
 import { ModuleWindow } from './module_window.js';
 import { ModuleDock } from './module_dock.js';
 import { ModuleClock } from './module_clock.js';
+import { ModuleAppmenu } from './module_appmenu.js';
 
 export default class VisualTweakExtension extends Extension {
 
@@ -31,10 +32,11 @@ export default class VisualTweakExtension extends Extension {
         this._idleSourceIds = new Set();
 
         this._modules = [
-            new ModulePanel(this._settings, Main.panel),
+            new ModulePanel(this._settings),
             new ModuleWindow(this._settings),
             new ModuleDock(this._settings),
             new ModuleClock(this._settings),
+            new ModuleAppmenu(this._settings),
         ];
 
         for (const module of this._modules) {

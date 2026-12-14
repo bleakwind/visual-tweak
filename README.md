@@ -1,7 +1,7 @@
 # visual-tweak
 
 ## A GNOME Shell extension to configure some display effects of GNOME Shell...
-Visual Tweak is a lightweight GNOME Shell extension that lets you customize various visual aspects of the GNOME desktop. It is designed to grow over time, and currently it focuses on beautifying the top panel, customizing the clock, and providing an auto-hiding bottom dock, with more display-related features planned for the future.
+Visual Tweak is a lightweight GNOME Shell extension that lets you customize various visual aspects of the GNOME desktop. It is designed to grow over time, and currently it focuses on beautifying the top panel, customizing the clock, providing an auto-hiding bottom dock and an application menu button, with more display-related features planned for the future.
 
 ## Features
 - Custom panel background opacity adjustable from fully transparent to fully opaque
@@ -18,6 +18,7 @@ Visual Tweak is a lightweight GNOME Shell extension that lets you customize vari
 - Dock drag-and-drop reordering of favorite apps
 - Dock click actions: activate/cycle windows, open new window, shift-click minimize
 - Custom clock format using strftime-style specifiers
+- Application menu button in the top panel, showing favorites and categorized apps with icons and labels
 
 ## How It Works
 

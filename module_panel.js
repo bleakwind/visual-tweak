@@ -1,7 +1,7 @@
 /* vim: set expandtab tabstop=4 softtabstop=4 shiftwidth=4: */
 /**
  * +-------------------------------------------------------------------------+
- * | $Id: module_panel.js 2026-12-15 02:56:33 Bleakwind Exp $                |
+ * | $Id: module_panel.js 2026-12-28 02:56:35 Bleakwind Exp $                |
  * +-------------------------------------------------------------------------+
  * | Copyright (c) 2008-2026 Bleakwind(Rick Wu).                             |
  * +-------------------------------------------------------------------------+
@@ -18,10 +18,6 @@ import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
 export class ModulePanel {
 
-    /**
-     * @brief Constructor, store settings and panel references
-     * @param settings GSettings instance
-     */
     constructor(settings) {
         this._settings = settings;
         this._childAddedIds = new Map();
@@ -30,9 +26,6 @@ export class ModulePanel {
         this._idleSourceIds = new Set();
     }
 
-    /**
-     * @brief Connect settings change signal and apply panel styles
-     */
     enable() {
         this._settingsChangedId = this._settings.connect('changed', () => {
             this.apply();
@@ -42,43 +35,24 @@ export class ModulePanel {
         this._connectArea();
     }
 
-    /**
-     * @brief Add a GLib idle source and track its id for removal in disable()
-     * @param callback Function to run when the idle source fires
-     */
     _addIdle(callback) {
-        if (!this._idleSourceIds) {
-            return;
-        }
         const id = GLib.idle_add(GLib.PRIORITY_DEFAULT, () => {
-            this._idleSourceIds?.delete(id);
-            if (!this._idleSourceIds) {
-                return GLib.SOURCE_REMOVE;
-            }
+            this._idleSourceIds.delete(id);
             callback();
             return GLib.SOURCE_REMOVE;
         });
         this._idleSourceIds.add(id);
     }
 
-    /**
-     * @brief Clear panel styles when the overview is showing
-     */
     onOverviewShowing() {
         this._clear();
     }
 
-    /**
-     * @brief Re-apply panel styles when the overview is hidden
-     */
     onOverviewHidden() {
         this.apply();
         this._connectArea();
     }
 
-    /**
-     * @brief Discover direct child containers of Main.panel and watch both levels
-     */
     _connectArea() {
         if (!Main.panel) {
             return;
@@ -93,19 +67,17 @@ export class ModulePanel {
             });
         }
 
-        const boxes = Main.panel.get_children ? Main.panel.get_children() : [];
+        const boxes = Main.panel.get_children();
         const current = new Set(boxes);
 
-        if (this._childAddedIds) {
-            for (const [box, id] of this._childAddedIds) {
-                if (!current.has(box)) {
-                    try {
-                        box.disconnect(id);
-                    } catch (e) {
-                        logError(e, 'VisualTweak: disconnect removed box child-added');
-                    }
-                    this._childAddedIds.delete(box);
+        for (const [box, id] of this._childAddedIds) {
+            if (!current.has(box)) {
+                try {
+                    box.disconnect(id);
+                } catch (e) {
+                    logError(e, 'VisualTweak: disconnect removed box child-added');
                 }
+                this._childAddedIds.delete(box);
             }
         }
 
@@ -122,10 +94,6 @@ export class ModulePanel {
         }
     }
 
-    /**
-     * @brief Collect foreground labels/icons and workspace dots from Main.panel.statusArea
-     * @return Object with items and dots arrays
-     */
     _collectPanelActors() {
         const items = [];
         const dots = [];
@@ -137,11 +105,11 @@ export class ModulePanel {
             if (actor instanceof St.Label || actor instanceof St.Icon) {
                 items.push(actor);
             }
-            if (actor.has_style_class_name &&
+            if (typeof actor.has_style_class_name === 'function' &&
                 actor.has_style_class_name('workspace-dot')) {
                 dots.push(actor);
             }
-            const children = actor.get_children ? actor.get_children() : [];
+            const children = actor.get_children();
             for (const child of children) {
                 visit(child);
             }
@@ -156,9 +124,6 @@ export class ModulePanel {
         return { items, dots };
     }
 
-    /**
-     * @brief Apply background, text and workspace dot styles based on settings
-     */
     apply() {
         if (!this._settings) {
             return;
@@ -193,30 +158,22 @@ export class ModulePanel {
         this._applyBackground(bgcolor_color, background_opacity);
     }
 
-    /**
-     * @brief Clear all panel custom styles
-     */
     _clear() {
+        if (!Main.panel) {
+            return;
+        }
         const { items, dots } = this._collectPanelActors();
         this._clearBackground();
         this._clearText(items);
         this._clearWorkspace(dots);
     }
 
-    /**
-     * @brief Apply the dynamic panel background as an inline style
-     * @param colorHex Hex color string
-     * @param opacity Opacity value between 0 and 1
-     */
     _applyBackground(colorHex, opacity) {
         const { r, g, b } = this._hexToRgb(colorHex);
         Main.panel.add_style_class_name('visual-tweak-panel');
         Main.panel.set_style(`background-color: rgba(${r}, ${g}, ${b}, ${opacity});`);
     }
 
-    /**
-     * @brief Remove the custom style class and clear the inline background
-     */
     _clearBackground() {
         Main.panel.remove_style_class_name('visual-tweak-panel');
         const style = Main.panel.get_style();
@@ -230,11 +187,6 @@ export class ModulePanel {
         }
     }
 
-    /**
-     * @brief Apply the text color to collected labels and icons
-     * @param elements Collected St.Label / St.Icon actors
-     * @param fgColor Hex color string
-     */
     _applyText(elements, fgColor) {
         const style = `color: ${fgColor};`;
         for (const element of elements) {
@@ -242,21 +194,12 @@ export class ModulePanel {
         }
     }
 
-    /**
-     * @brief Clear the text color style of collected labels and icons
-     * @param elements Collected St.Label / St.Icon actors
-     */
     _clearText(elements) {
         for (const element of elements) {
             element.set_style(null);
         }
     }
 
-    /**
-     * @brief Apply the color to collected workspace dots
-     * @param dots Collected workspace-dot actors
-     * @param fgColor Hex color string
-     */
     _applyWorkspace(dots, fgColor) {
         const style = `background-color: ${fgColor};`;
         for (const dot of dots) {
@@ -264,25 +207,19 @@ export class ModulePanel {
         }
     }
 
-    /**
-     * @brief Clear the style of collected workspace dots
-     * @param dots Collected workspace-dot actors
-     */
     _clearWorkspace(dots) {
         for (const dot of dots) {
             dot.set_style(null);
         }
     }
 
-    /**
-     * @brief Convert a hex color string to an rgb object
-     * @param hex Hex color string, e.g. #fff or #ffffff
-     * @return Object with r, g, b byte values
-     */
     _hexToRgb(hex) {
-        let value = hex.replace('#', '').trim();
+        let value = String(hex).replace('#', '').trim();
         if (value.length === 3) {
             value = value.split('').map(c => c + c).join('');
+        }
+        if (!/^[0-9a-fA-F]{6}$/.test(value)) {
+            value = '000000';
         }
         const int = parseInt(value, 16);
         return {
@@ -292,10 +229,7 @@ export class ModulePanel {
         };
     }
 
-    /**
-     * @brief Disconnect all child-added signals that were connected
-     */
-    _disconnArea() {
+    _disconnectArea() {
         if (this._panelChildId && Main.panel) {
             try {
                 Main.panel.disconnect(this._panelChildId);
@@ -305,21 +239,15 @@ export class ModulePanel {
             this._panelChildId = null;
         }
 
-        if (this._childAddedIds) {
-            for (const [box, id] of this._childAddedIds) {
-                try {
-                    box.disconnect(id);
-                } catch (e) {
-                    logError(e, 'VisualTweak: disconnect box child-added');
-                }
+        for (const [box, id] of this._childAddedIds) {
+            try {
+                box.disconnect(id);
+            } catch (e) {
+                logError(e, 'VisualTweak: disconnect box child-added');
             }
-            this._childAddedIds.clear();
         }
     }
 
-    /**
-     * @brief Disconnect signals, clear styles and release resources
-     */
     disable() {
         if (this._settingsChangedId) {
             this._settings.disconnect(this._settingsChangedId);
@@ -330,11 +258,10 @@ export class ModulePanel {
             for (const id of this._idleSourceIds) {
                 GLib.Source.remove(id);
             }
-            this._idleSourceIds.clear();
             this._idleSourceIds = null;
         }
 
-        this._disconnArea();
+        this._disconnectArea();
         this._clear();
 
         this._childAddedIds = null;

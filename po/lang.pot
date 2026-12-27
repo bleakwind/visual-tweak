@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 05:12+0800\n"
+"POT-Creation-Date: 2026-12-28 02:59+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,406 +17,483 @@ msgstr ""
 "Content-Type: text/plain; charset=CHARSET\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: prefs.js:32 prefs.js:72
+#: prefs.js:34 prefs.js:69
 msgid "Visual Tweak"
 msgstr ""
 
-#: prefs.js:87
-msgid "Panel Beautify:"
-msgstr ""
-
-#: prefs.js:88
-msgid "Configure some panel beautification effects"
-msgstr ""
-
-#: prefs.js:92
-msgid "Enable Panel Beautify"
-msgstr ""
-
-#: prefs.js:93
-msgid "When enabled, the panel applies beautification effects"
-msgstr ""
-
-#: prefs.js:101
-msgid "Panel Background Opacity"
-msgstr ""
-
-#: prefs.js:102
-msgid "Opacity of the panel background, 0 = fully transparent, 100 = fully opaque"
-msgstr ""
-
-#: prefs.js:108
-msgid "Custom Background Color"
-msgstr ""
-
-#: prefs.js:109
-msgid "When enabled, the panel background uses the color specified below"
-msgstr ""
-
-#: prefs.js:117
-msgid "Background Color"
-msgstr ""
-
-#: prefs.js:118
-msgid "Panel background color in hexadecimal format, e.g. #000000 or #1c1c1c"
-msgstr ""
-
-#: prefs.js:129
-msgid "Custom Text Color"
-msgstr ""
-
-#: prefs.js:130
-msgid "When enabled, the panel text uses the color specified below"
-msgstr ""
-
-#: prefs.js:138
-msgid "Text Color"
-msgstr ""
-
-#: prefs.js:139
-msgid "Panel text color in hexadecimal format, e.g. #ffffff or #ececec"
-msgstr ""
-
-#: prefs.js:150
+#: prefs.js:82
 msgid "Panel"
 msgstr ""
 
-#: prefs.js:156
-msgid "Window Effects:"
-msgstr ""
-
-#: prefs.js:157
-msgid "Configure some window operation effects"
-msgstr ""
-
-#: prefs.js:161
-msgid "Enable Window Open Effect"
-msgstr ""
-
-#: prefs.js:162
-msgid "When enabled, play animation effect when opening window"
-msgstr ""
-
-#: prefs.js:168
-msgid "Window Open Effect Type"
-msgstr ""
-
-#: prefs.js:169
-msgid "Select window open animation effect"
-msgstr ""
-
-#: prefs.js:172 prefs.js:175 prefs.js:219 prefs.js:222
-msgid "TV Effect"
-msgstr ""
-
-#: prefs.js:173 prefs.js:176 prefs.js:220 prefs.js:223
-msgid "Blinds Effect"
-msgstr ""
-
-#: prefs.js:208
-msgid "Enable Window Close Effect"
-msgstr ""
-
-#: prefs.js:209
-msgid "When enabled, play animation effect when closing window"
-msgstr ""
-
-#: prefs.js:215
-msgid "Window Close Effect Type"
-msgstr ""
-
-#: prefs.js:216
-msgid "Select window close animation effect"
-msgstr ""
-
-#: prefs.js:255
-msgid "Enable Window Minimize Effect"
-msgstr ""
-
-#: prefs.js:256
-msgid "When enabled, play animation effect when minimizing window"
-msgstr ""
-
-#: prefs.js:262
-msgid "Window Minimize Effect Type"
-msgstr ""
-
-#: prefs.js:263
-msgid "Select window minimize animation effect"
-msgstr ""
-
-#: prefs.js:266 prefs.js:269 prefs.js:313 prefs.js:316
-msgid "Genie Effect"
-msgstr ""
-
-#: prefs.js:267 prefs.js:270 prefs.js:314 prefs.js:317
-msgid "Scale Effect"
-msgstr ""
-
-#: prefs.js:302
-msgid "Enable Window Unminimize Effect"
-msgstr ""
-
-#: prefs.js:303
-msgid "When enabled, play animation effect when restoring window"
-msgstr ""
-
-#: prefs.js:309
-msgid "Window Unminimize Effect Type"
-msgstr ""
-
-#: prefs.js:310
-msgid "Select window unminimize animation effect"
-msgstr ""
-
-#: prefs.js:349
+#: prefs.js:83
 msgid "Window"
 msgstr ""
 
-#: prefs.js:355
-msgid "Dock Settings:"
-msgstr ""
-
-#: prefs.js:356
-msgid "Show the dock when the pointer touches the bottom edge of the screen"
-msgstr ""
-
-#: prefs.js:360
-msgid "Enable Dock"
-msgstr ""
-
-#: prefs.js:361
-msgid "When enabled, the dock is shown when the pointer touches the bottom edge of the screen"
-msgstr ""
-
-#: prefs.js:368
-msgid "Dock Icon Size"
-msgstr ""
-
-#: prefs.js:369
-msgid "Size of the dock icons in pixels"
-msgstr ""
-
-#: prefs.js:443
-msgid "Dock Background Color"
-msgstr ""
-
-#: prefs.js:444
-msgid "Dock background color in hexadecimal format, e.g. #000000 or #1c1c1c"
-msgstr ""
-
-#: prefs.js:451
-msgid "Dock Background Opacity"
-msgstr ""
-
-#: prefs.js:452
-msgid "Opacity of the dock background, 0 = fully transparent, 100 = fully opaque"
-msgstr ""
-
-#: prefs.js:467
+#: prefs.js:84
 msgid "Dock"
 msgstr ""
 
-#: prefs.js:473
-msgid "Clock Format:"
-msgstr ""
-
-#: prefs.js:474
-msgid "Customize the format of the panel clock"
-msgstr ""
-
-#: prefs.js:478
-msgid "Enable Clock Format"
-msgstr ""
-
-#: prefs.js:479
-msgid "When enabled, the panel clock uses the custom format specified"
-msgstr ""
-
-#: prefs.js:485
-msgid "Clock Format"
-msgstr ""
-
-#: prefs.js:486
-msgid "Custom clock format using strftime-style specifiers, e.g. %Y-%m-%d %H:%M or %H:%M:%S"
-msgstr ""
-
-#: prefs.js:506 prefs.js:535
-msgid "Edit"
-msgstr ""
-
-#: prefs.js:518
-msgid "Apply"
-msgstr ""
-
-#: prefs.js:567
-msgid "Year (4-digit)"
-msgstr ""
-
-#: prefs.js:567
-msgid "Year (2-digit)"
-msgstr ""
-
-#: prefs.js:567
-msgid "Month (01-12)"
-msgstr ""
-
-#: prefs.js:568
-msgid "Day (01-31)"
-msgstr ""
-
-#: prefs.js:568
-msgid "Day (1-31)"
-msgstr ""
-
-#: prefs.js:568
-msgid "Hour, 24h (00-23)"
-msgstr ""
-
-#: prefs.js:569
-msgid "Hour, 12h (01-12)"
-msgstr ""
-
-#: prefs.js:569
-msgid "Minute (00-59)"
-msgstr ""
-
-#: prefs.js:569
-msgid "Second (00-59)"
-msgstr ""
-
-#: prefs.js:570
-msgid "AM/PM"
-msgstr ""
-
-#: prefs.js:570
-msgid "Weekday (full)"
-msgstr ""
-
-#: prefs.js:570
-msgid "Weekday (short)"
-msgstr ""
-
-#: prefs.js:571
-msgid "Month name (full)"
-msgstr ""
-
-#: prefs.js:571
-msgid "Month name (short)"
-msgstr ""
-
-#: prefs.js:571
-msgid "Day of year (001-366)"
-msgstr ""
-
-#: prefs.js:572
-msgid "Weekday (1-7, Mon=1)"
-msgstr ""
-
-#: prefs.js:572
-msgid "Weekday (0-6, Sun=0)"
-msgstr ""
-
-#: prefs.js:572
-msgid "ISO week number (01-53)"
-msgstr ""
-
-#: prefs.js:573
-msgid "Time zone name"
-msgstr ""
-
-#: prefs.js:573
-msgid "Time zone offset (+hhmm)"
-msgstr ""
-
-#: prefs.js:573
-msgid "Literal %"
-msgstr ""
-
-#: prefs.js:594
-msgid "Format Specifiers"
-msgstr ""
-
-#: prefs.js:612
+#: prefs.js:85
 msgid "Clock"
 msgstr ""
 
-#: prefs.js:618
-msgid "Appmenu Settings:"
-msgstr ""
-
-#: prefs.js:619
-msgid "Show the application menu button in the top panel"
-msgstr ""
-
-#: prefs.js:623
-msgid "Enable Appmenu"
-msgstr ""
-
-#: prefs.js:624
-msgid "When enabled, show the application menu button in the top panel"
-msgstr ""
-
-#: prefs.js:630
+#: prefs.js:86
 msgid "Appmenu"
 msgstr ""
 
-#: prefs.js:636
-msgid "About Extension:"
+#: prefs.js:87 module_proxy.js:367
+msgid "Proxy"
 msgstr ""
 
-#: prefs.js:637
-msgid "Visual Tweak customizes some display effects of GNOME Shell"
-msgstr ""
-
-#: prefs.js:641
-msgid "Homepage"
-msgstr ""
-
-#: prefs.js:650
+#: prefs.js:88
 msgid "About"
 msgstr ""
 
-#: module_dock.js:1236 module_dock.js:3339
+#: prefs.js:142
+msgid "Panel Beautification:"
+msgstr ""
+
+#: prefs.js:143
+msgid "Configure some panel beautification effects"
+msgstr ""
+
+#: prefs.js:148
+msgid "Enable Panel Beautification"
+msgstr ""
+
+#: prefs.js:149
+msgid "When enabled, the panel applies beautification effects"
+msgstr ""
+
+#: prefs.js:154
+msgid "Panel Background Opacity"
+msgstr ""
+
+#: prefs.js:155
+msgid "Opacity of the panel background, 0 = fully transparent, 100 = fully opaque"
+msgstr ""
+
+#: prefs.js:161
+msgid "Custom Background Color"
+msgstr ""
+
+#: prefs.js:162
+msgid "When enabled, the panel background uses the color specified below"
+msgstr ""
+
+#: prefs.js:167
+msgid "Background Color"
+msgstr ""
+
+#: prefs.js:168
+msgid "Panel background color in hexadecimal format, e.g. #000000 or #1c1c1c"
+msgstr ""
+
+#: prefs.js:175
+msgid "Custom Text Color"
+msgstr ""
+
+#: prefs.js:176
+msgid "When enabled, the panel text uses the color specified below"
+msgstr ""
+
+#: prefs.js:181
+msgid "Text Color"
+msgstr ""
+
+#: prefs.js:182
+msgid "Panel text color in hexadecimal format, e.g. #ffffff or #ececec"
+msgstr ""
+
+#: prefs.js:194
+msgid "Window Effects:"
+msgstr ""
+
+#: prefs.js:195
+msgid "Configure some window operation effects"
+msgstr ""
+
+#: prefs.js:200
+msgid "Enable Window Open Effect"
+msgstr ""
+
+#: prefs.js:201
+msgid "When enabled, play an animation when a window opens"
+msgstr ""
+
+#: prefs.js:206
+msgid "Window Open Effect Type"
+msgstr ""
+
+#: prefs.js:207
+msgid "Select the window open animation effect"
+msgstr ""
+
+#: prefs.js:209 prefs.js:227
+msgid "TV Effect"
+msgstr ""
+
+#: prefs.js:210 prefs.js:228
+msgid "Blinds Effect"
+msgstr ""
+
+#: prefs.js:218
+msgid "Enable Window Close Effect"
+msgstr ""
+
+#: prefs.js:219
+msgid "When enabled, play an animation when a window closes"
+msgstr ""
+
+#: prefs.js:224
+msgid "Window Close Effect Type"
+msgstr ""
+
+#: prefs.js:225
+msgid "Select the window close animation effect"
+msgstr ""
+
+#: prefs.js:236
+msgid "Enable Window Minimize Effect"
+msgstr ""
+
+#: prefs.js:237
+msgid "When enabled, play an animation when a window is minimized"
+msgstr ""
+
+#: prefs.js:242
+msgid "Window Minimize Effect Type"
+msgstr ""
+
+#: prefs.js:243
+msgid "Select the window minimize animation effect"
+msgstr ""
+
+#: prefs.js:245 prefs.js:263
+msgid "Genie Effect"
+msgstr ""
+
+#: prefs.js:246 prefs.js:264
+msgid "Scale Effect"
+msgstr ""
+
+#: prefs.js:254
+msgid "Enable Window Unminimize Effect"
+msgstr ""
+
+#: prefs.js:255
+msgid "When enabled, play an animation when a window is restored"
+msgstr ""
+
+#: prefs.js:260
+msgid "Window Unminimize Effect Type"
+msgstr ""
+
+#: prefs.js:261
+msgid "Select the window unminimize animation effect"
+msgstr ""
+
+#: prefs.js:277
+msgid "Dock Settings:"
+msgstr ""
+
+#: prefs.js:278
+msgid "Show the dock when the pointer touches the bottom edge of the screen"
+msgstr ""
+
+#: prefs.js:283
+msgid "Enable Dock"
+msgstr ""
+
+#: prefs.js:284
+msgid "When enabled, the dock is shown when the pointer touches the bottom edge of the screen"
+msgstr ""
+
+#: prefs.js:288
+msgid "Dock Icon Size"
+msgstr ""
+
+#: prefs.js:289
+msgid "Size of the dock icons in pixels"
+msgstr ""
+
+#: prefs.js:360
+msgid "Dock Background Color"
+msgstr ""
+
+#: prefs.js:361
+msgid "Dock background color in hexadecimal format, e.g. #000000 or #1c1c1c"
+msgstr ""
+
+#: prefs.js:367
+msgid "Dock Background Opacity"
+msgstr ""
+
+#: prefs.js:368
+msgid "Opacity of the dock background, 0 = fully transparent, 100 = fully opaque"
+msgstr ""
+
+#: prefs.js:383
+msgid "Clock Format:"
+msgstr ""
+
+#: prefs.js:384
+msgid "Customize the format of the panel clock"
+msgstr ""
+
+#: prefs.js:389
+msgid "Enable Clock Format"
+msgstr ""
+
+#: prefs.js:390
+msgid "When enabled, the panel clock uses the custom format specified"
+msgstr ""
+
+#: prefs.js:394
+msgid "Clock Format"
+msgstr ""
+
+#: prefs.js:395
+msgid "Custom clock format using strftime-style specifiers, e.g. %Y-%m-%d %H:%M or %H:%M:%S"
+msgstr ""
+
+#: prefs.js:415 prefs.js:444 prefs.js:619 prefs.js:646 prefs.js:691
+#: prefs.js:719 prefs.js:764 prefs.js:791
+msgid "Edit"
+msgstr ""
+
+#: prefs.js:427 prefs.js:630 prefs.js:702 prefs.js:775
+msgid "Apply"
+msgstr ""
+
+#: prefs.js:476
+msgid "Year (4-digit)"
+msgstr ""
+
+#: prefs.js:476
+msgid "Year (2-digit)"
+msgstr ""
+
+#: prefs.js:476
+msgid "Month (01-12)"
+msgstr ""
+
+#: prefs.js:477
+msgid "Day (01-31)"
+msgstr ""
+
+#: prefs.js:477
+msgid "Day (1-31)"
+msgstr ""
+
+#: prefs.js:477
+msgid "Hour, 24h (00-23)"
+msgstr ""
+
+#: prefs.js:478
+msgid "Hour, 12h (01-12)"
+msgstr ""
+
+#: prefs.js:478
+msgid "Minute (00-59)"
+msgstr ""
+
+#: prefs.js:478
+msgid "Second (00-59)"
+msgstr ""
+
+#: prefs.js:479
+msgid "AM/PM"
+msgstr ""
+
+#: prefs.js:479
+msgid "Weekday (full)"
+msgstr ""
+
+#: prefs.js:479
+msgid "Weekday (short)"
+msgstr ""
+
+#: prefs.js:480
+msgid "Month name (full)"
+msgstr ""
+
+#: prefs.js:480
+msgid "Month name (short)"
+msgstr ""
+
+#: prefs.js:480
+msgid "Day of year (001-366)"
+msgstr ""
+
+#: prefs.js:481
+msgid "Weekday (1-7, Mon=1)"
+msgstr ""
+
+#: prefs.js:481
+msgid "Weekday (0-6, Sun=0)"
+msgstr ""
+
+#: prefs.js:481
+msgid "ISO week number (01-53)"
+msgstr ""
+
+#: prefs.js:482
+msgid "Time zone name"
+msgstr ""
+
+#: prefs.js:482
+msgid "Time zone offset (+hhmm)"
+msgstr ""
+
+#: prefs.js:482
+msgid "Literal %"
+msgstr ""
+
+#: prefs.js:512
+msgid "Format Specifiers"
+msgstr ""
+
+#: prefs.js:533
+msgid "Appmenu Settings:"
+msgstr ""
+
+#: prefs.js:534
+msgid "Show the application menu button in the top panel"
+msgstr ""
+
+#: prefs.js:539
+msgid "Enable Appmenu"
+msgstr ""
+
+#: prefs.js:540
+msgid "When enabled, show the application menu button in the top panel"
+msgstr ""
+
+#: prefs.js:550
+msgid "Proxy Settings:"
+msgstr ""
+
+#: prefs.js:551
+msgid "Configure the proxy button and its connection settings"
+msgstr ""
+
+#: prefs.js:556
+msgid "Enable Proxy Switching"
+msgstr ""
+
+#: prefs.js:557
+msgid "When enabled, show the proxy button in the top panel"
+msgstr ""
+
+#: prefs.js:562
+msgid "Proxy Mode"
+msgstr ""
+
+#: prefs.js:563
+msgid "Select the proxy mode"
+msgstr ""
+
+#: prefs.js:572
+msgid "none"
+msgstr ""
+
+#: prefs.js:573
+msgid "manual"
+msgstr ""
+
+#: prefs.js:574
+msgid "auto"
+msgstr ""
+
+#: prefs.js:601
+msgid "Proxy Host"
+msgstr ""
+
+#: prefs.js:602
+msgid "Manual proxy host, e.g. 127.0.0.1"
+msgstr ""
+
+#: prefs.js:673
+msgid "Proxy Port"
+msgstr ""
+
+#: prefs.js:674
+msgid "Manual proxy port, 0 means disabled"
+msgstr ""
+
+#: prefs.js:746
+msgid "Autoconfig URL"
+msgstr ""
+
+#: prefs.js:747
+msgid "URL used in auto proxy mode, e.g. http://example.com/proxy.pac"
+msgstr ""
+
+#: prefs.js:824
+msgid "About Extension:"
+msgstr ""
+
+#: prefs.js:825
+msgid "Visual Tweak customizes some display effects of GNOME Shell"
+msgstr ""
+
+#: prefs.js:829
+msgid "Homepage"
+msgstr ""
+
+#: module_dock.js:880
 msgid "New Window"
 msgstr ""
 
-#: module_dock.js:1242 module_dock.js:3350
+#: module_dock.js:886
 msgid "Unpin"
 msgstr ""
 
-#: module_dock.js:1242 module_dock.js:3350
+#: module_dock.js:886
 msgid "Pin"
 msgstr ""
 
-#: module_dock.js:1250 module_dock.js:3363
+#: module_dock.js:894
 msgid "Quit"
 msgstr ""
 
-#: module_dock.js:2573
+#: module_dock.js:1874
 msgid "Show Apps"
 msgstr ""
 
-#: module_dock.js:2633
+#: module_dock.js:1924
 msgid "Trash"
 msgstr ""
 
-#: module_dock.js:2699
+#: module_dock.js:1974
 msgid "Empty Trash"
 msgstr ""
 
-#: module_dock.js:3438 module_dock.js:3662
+#: module_dock.js:2349 module_dock.js:2436
 msgid "(Untitled Window)"
 msgstr ""
 
-#: module_dock.js:3728
+#: module_dock.js:2493
 msgid "[No Thumbnail]"
 msgstr ""
 
-#: module_appmenu.js:70
+#: module_appmenu.js:63
 msgid "Apps"
 msgstr ""
 
-#: module_appmenu.js:250
+#: module_appmenu.js:212
 msgid "Favorites"
+msgstr ""
+
+#: module_proxy.js:425
+msgid "Settings"
+msgstr ""
+
+#: module_proxy.js:535
+msgid "Manual"
+msgstr ""
+
+#: module_proxy.js:537
+msgid "Auto"
 msgstr ""

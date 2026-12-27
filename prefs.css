@@ -1,0 +1,62 @@
+.visual-tweak-prefs-headerbar {
+    border: none;
+    box-shadow: none;
+}
+.visual-tweak-prefs-notebook {
+    border: none;
+    box-shadow: none;
+    margin: 20px;
+    background-color: @view_bg_color;
+}
+.visual-tweak-prefs-notebook > header {
+    border: none;
+    border-bottom: 1px solid @borders;
+    box-shadow: none;
+    margin: 0px;
+}
+.visual-tweak-prefs-notebook > header > tabs {
+    border: none;
+    box-shadow: none;
+    margin: 0px 0px -1px 0px;
+}
+.visual-tweak-prefs-notebook > header > tabs > tab {
+    border: none;
+    border-top: 3px solid transparent;
+    border-bottom: 3px solid transparent;
+    box-shadow: none;
+    padding: 0px 12px;
+    margin: 0px 6px;
+}
+.visual-tweak-prefs-notebook > header > tabs > tab > label {
+    vertical-align: middle;
+    margin: 0px;
+    padding: 0px;
+    min-height: 0px;
+}
+.visual-tweak-prefs-notebook > header > tabs > tab:checked {
+    border: none;
+    border-top: 3px solid transparent;
+    border-bottom: 3px solid @accent_color;
+    box-shadow: none;
+}
+.visual-tweak-prefs-notebook > header > tabs > tab:hover {
+    border: none;
+    border-top: 3px solid transparent;
+    border-bottom: 3px solid @borders;
+    box-shadow: none;
+}
+.visual-tweak-prefs-notebook > header > tabs > tab:checked:hover {
+    border: none;
+    border-top: 3px solid transparent;
+    border-bottom: 3px solid @accent_color;
+    box-shadow: none;
+}
+.visual-tweak-prefs-notebook > stack {
+    border: none;
+    box-shadow: none;
+    margin: 0px;
+}
+.visual-tweak-prefs-frame {
+    border: none;
+    box-shadow: none;
+}

@@ -1,136 +1,177 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <schemalist>
-  <schema id="org.gnome.shell.extensions.visual-tweak"
-          path="/org/gnome/shell/extensions/visual-tweak/">
+    <schema id="org.gnome.shell.extensions.visual-tweak" path="/org/gnome/shell/extensions/visual-tweak/">
 
-    <key name="panel-global-enable" type="b">
-      <default>true</default>
-      <summary>Enable Panel Beautify</summary>
-      <description>When enabled, the panel applies beautification effects</description>
-    </key>
+        <key name="panel-global-enable" type="b">
+            <default>true</default>
+            <summary>Enable Panel Beautification</summary>
+            <description>When enabled, the panel applies beautification effects</description>
+        </key>
 
-    <key name="panel-background-opacity" type="i">
-      <default>30</default>
-      <range min="0" max="100" />
-      <summary>Panel Background Opacity</summary>
-      <description>Opacity of the panel background, 0 = fully transparent, 100 = fully opaque</description>
-    </key>
+        <key name="panel-background-opacity" type="i">
+            <default>30</default>
+            <range min="0" max="100" />
+            <summary>Panel Background Opacity</summary>
+            <description>Opacity of the panel background, 0 = fully transparent, 100 = fully opaque</description>
+        </key>
 
-    <key name="panel-bgcolor-enable" type="b">
-      <default>true</default>
-      <summary>Custom Background Color</summary>
-      <description>When enabled, the panel background uses the color specified below</description>
-    </key>
+        <key name="panel-bgcolor-enable" type="b">
+            <default>true</default>
+            <summary>Custom Background Color</summary>
+            <description>When enabled, the panel background uses the color specified below</description>
+        </key>
 
-    <key name="panel-bgcolor-color" type="s">
-      <default>'#000000'</default>
-      <summary>Background Color</summary>
-      <description>Panel background color in hexadecimal format, e.g. #000000 or #1c1c1c</description>
-    </key>
+        <key name="panel-bgcolor-color" type="s">
+            <default>'#000000'</default>
+            <summary>Background Color</summary>
+            <description>Panel background color in hexadecimal format, e.g. #000000 or #1c1c1c</description>
+        </key>
 
-    <key name="panel-fgcolor-enable" type="b">
-      <default>true</default>
-      <summary>Custom Text Color</summary>
-      <description>When enabled, the panel text uses the color specified below</description>
-    </key>
+        <key name="panel-fgcolor-enable" type="b">
+            <default>true</default>
+            <summary>Custom Text Color</summary>
+            <description>When enabled, the panel text uses the color specified below</description>
+        </key>
 
-    <key name="panel-fgcolor-color" type="s">
-      <default>'#ffffff'</default>
-      <summary>Text Color</summary>
-      <description>Panel text color in hexadecimal format, e.g. #ffffff or #ececec</description>
-    </key>
+        <key name="panel-fgcolor-color" type="s">
+            <default>'#ffffff'</default>
+            <summary>Text Color</summary>
+            <description>Panel text color in hexadecimal format, e.g. #ffffff or #ececec</description>
+        </key>
 
-    <key name="window-open-enable" type="b">
-        <default>true</default>
-        <summary>Enable Window Open Effect</summary>
-        <description>When enabled, play animation effect when opening window</description>
-    </key>
+        <key name="window-open-enable" type="b">
+            <default>true</default>
+            <summary>Enable Window Open Effect</summary>
+            <description>When enabled, play an animation when a window opens</description>
+        </key>
 
-    <key name="window-open-type" type="s">
-        <default>'tv'</default>
-        <summary>Window Open Effect Type</summary>
-        <description>Select window open animation effect</description>
-    </key>
+        <key name="window-open-type" type="s">
+            <default>'tv'</default>
+            <summary>Window Open Effect Type</summary>
+            <description>Select the window open animation effect</description>
+        </key>
 
-    <key name="window-close-enable" type="b">
-        <default>true</default>
-        <summary>Enable Window Close Effect</summary>
-        <description>When enabled, play animation effect when closing window</description>
-    </key>
+        <key name="window-close-enable" type="b">
+            <default>true</default>
+            <summary>Enable Window Close Effect</summary>
+            <description>When enabled, play an animation when a window closes</description>
+        </key>
 
-    <key name="window-close-type" type="s">
-        <default>'tv'</default>
-        <summary>Window Close Effect Type</summary>
-        <description>Select window close animation effect</description>
-    </key>
+        <key name="window-close-type" type="s">
+            <default>'tv'</default>
+            <summary>Window Close Effect Type</summary>
+            <description>Select the window close animation effect</description>
+        </key>
 
-    <key name="window-minimize-enable" type="b">
-      <default>true</default>
-      <summary>Enable Window Minimize Effect</summary>
-      <description>When enabled, play animation effect when minimizing window</description>
-    </key>
+        <key name="window-minimize-enable" type="b">
+            <default>true</default>
+            <summary>Enable Window Minimize Effect</summary>
+            <description>When enabled, play an animation when a window is minimized</description>
+        </key>
 
-    <key name="window-minimize-type" type="s">
-      <default>'genie'</default>
-      <summary>Window Minimize Effect Type</summary>
-      <description>Select window minimize animation effect</description>
-    </key>
+        <key name="window-minimize-type" type="s">
+            <default>'genie'</default>
+            <summary>Window Minimize Effect Type</summary>
+            <description>Select the window minimize animation effect</description>
+        </key>
 
-    <key name="window-unminimize-enable" type="b">
-      <default>true</default>
-      <summary>Enable Window Unminimize Effect</summary>
-      <description>When enabled, play animation effect when restoring window</description>
-    </key>
+        <key name="window-unminimize-enable" type="b">
+            <default>true</default>
+            <summary>Enable Window Unminimize Effect</summary>
+            <description>When enabled, play an animation when a window is restored</description>
+        </key>
 
-    <key name="window-unminimize-type" type="s">
-      <default>'genie'</default>
-      <summary>Window Unminimize Effect Type</summary>
-      <description>Select window unminimize animation effect</description>
-    </key>
+        <key name="window-unminimize-type" type="s">
+            <default>'genie'</default>
+            <summary>Window Unminimize Effect Type</summary>
+            <description>Select the window unminimize animation effect</description>
+        </key>
 
-    <key name="dock-show-enable" type="b">
-      <default>true</default>
-      <summary>Enable Dock Show</summary>
-      <description>When enabled, show a dock at the bottom of the screen that appears when the pointer touches the bottom edge</description>
-    </key>
+        <key name="dock-show-enable" type="b">
+            <default>true</default>
+            <summary>Enable Dock Bar</summary>
+            <description>When enabled, the dock is shown when the pointer touches the bottom edge of the screen</description>
+        </key>
 
-    <key name="dock-icon-size" type="i">
-      <default>48</default>
-      <range min="16" max="128" />
-      <summary>Dock Icon Size</summary>
-      <description>Size of the dock icons in pixels</description>
-    </key>
+        <key name="dock-icon-size" type="i">
+            <default>48</default>
+            <range min="16" max="128" />
+            <summary>Dock Icon Size</summary>
+            <description>Size of the dock icons in pixels</description>
+        </key>
 
-    <key name="dock-background-color" type="s">
-      <default>'#000000'</default>
-      <summary>Dock Background Color</summary>
-      <description>Dock background color in hexadecimal format, e.g. #000000 or #1c1c1c</description>
-    </key>
+        <key name="dock-background-color" type="s">
+            <default>'#000000'</default>
+            <summary>Dock Background Color</summary>
+            <description>Dock background color in hexadecimal format, e.g. #000000 or #1c1c1c</description>
+        </key>
 
-    <key name="dock-background-opacity" type="i">
-      <default>50</default>
-      <range min="0" max="100" />
-      <summary>Dock Background Opacity</summary>
-      <description>Opacity of the dock background, 0 = fully transparent, 100 = fully opaque</description>
-    </key>
+        <key name="dock-background-opacity" type="i">
+            <default>50</default>
+            <range min="0" max="100" />
+            <summary>Dock Background Opacity</summary>
+            <description>Opacity of the dock background, 0 = fully transparent, 100 = fully opaque</description>
+        </key>
 
-    <key name="clock-format-enable" type="b">
-      <default>true</default>
-      <summary>Enable Clock Format</summary>
-      <description>When enabled, the panel clock uses the custom format specified</description>
-    </key>
+        <key name="clock-format-enable" type="b">
+            <default>true</default>
+            <summary>Enable Clock Format</summary>
+            <description>When enabled, the panel clock uses the custom format specified</description>
+        </key>
 
-    <key name="clock-format-string" type="s">
-      <default>'%Y-%m-%d %H:%M'</default>
-      <summary>Clock Format</summary>
-      <description>Custom clock format using strftime-style specifiers, e.g. %Y-%m-%d %H:%M or %H:%M:%S</description>
-    </key>
+        <key name="clock-format-string" type="s">
+            <default>'%Y-%m-%d %H:%M'</default>
+            <summary>Clock Format</summary>
+            <description>Custom clock format using strftime-style specifiers, e.g. %Y-%m-%d %H:%M or %H:%M:%S</description>
+        </key>
 
-    <key name="appmenu-show-enable" type="b">
-      <default>true</default>
-      <summary>Enable Appmenu Show</summary>
-      <description>When enabled, show the application menu button at the leftmost of the top panel</description>
-    </key>
+        <key name="appmenu-show-enable" type="b">
+            <default>true</default>
+            <summary>Enable Application Menu</summary>
+            <description>When enabled, show the application menu button in the top panel</description>
+        </key>
 
-  </schema>
+        <key name="proxy-show-enable" type="b">
+            <default>true</default>
+            <summary>Enable Proxy Switching</summary>
+            <description>When enabled, show the proxy button in the top panel</description>
+        </key>
+
+        <key name="proxy-set-mode" type="s">
+            <default>'none'</default>
+            <choices>
+                <choice value="none"/>
+                <choice value="manual"/>
+                <choice value="auto"/>
+            </choices>
+            <summary>Proxy Mode</summary>
+            <description>Proxy mode, one of none, manual or auto</description>
+        </key>
+
+        <key name="proxy-manual-host" type="s">
+            <default>''</default>
+            <summary>Manual Proxy Host</summary>
+            <description>Manual proxy host, e.g. 127.0.0.1</description>
+        </key>
+
+        <key name="proxy-manual-port" type="i">
+            <default>0</default>
+            <range min="0" max="65535" />
+            <summary>Manual Proxy Port</summary>
+            <description>Manual proxy port, 0 means disabled</description>
+        </key>
+
+        <key name="proxy-auto-url" type="s">
+            <default>''</default>
+            <summary>Autoconfig URL</summary>
+            <description>URL used in auto proxy mode, e.g. http://example.com/proxy.pac</description>
+        </key>
+
+        <key name="prefs-show-tab" type="s">
+            <default>''</default>
+            <summary>Preferences Tab</summary>
+            <description>Tab to activate on open: panel, window, dock, clock, appmenu, proxy or about.</description>
+        </key>
+
+    </schema>
 </schemalist>

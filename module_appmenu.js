@@ -1,7 +1,7 @@
 /* vim: set expandtab tabstop=4 softtabstop=4 shiftwidth=4: */
 /**
  * +-------------------------------------------------------------------------+
- * | $Id: module_appmenu.js 2026-12-15 02:39:09 Bleakwind Exp $              |
+ * | $Id: module_appmenu.js 2026-12-28 02:56:17 Bleakwind Exp $              |
  * +-------------------------------------------------------------------------+
  * | Copyright (c) 2008-2026 Bleakwind(Rick Wu).                             |
  * +-------------------------------------------------------------------------+
@@ -23,6 +23,8 @@ import * as PanelMenu from 'resource:///org/gnome/shell/ui/panelMenu.js';
 import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
 import { gettext as _ } from 'resource:///org/gnome/shell/extensions/extension.js';
 
+const PROXY_MENU_NAME = 'visual-tweak-appmenu';
+
 const APPMENU_ITEM_ICON_SIZE = 32;
 const APPMENU_AREA_COUNT_ITEM = 34;
 const APPMENU_AREA_HEIGHT_FACTOR = 1.5;
@@ -32,10 +34,6 @@ const APPMENU_SET_SEPARATOR_KEY = '__separator__';
 
 export class ModuleAppmenu {
 
-    /**
-     * @brief Constructor, store settings reference and init state
-     * @param {Gio.Settings} settings GSettings instance
-     */
     constructor(settings) {
         this._settings = settings;
 
@@ -45,11 +43,9 @@ export class ModuleAppmenu {
         this._categoryButtons = new Map();
         this._appItems = new Map();
         this._applicationsByCategory = new Map();
-        this._categoryLabels = new Map();
         this._activeCategory = null;
         this._dirty = true;
-        this._rebuildScheduled = false;
-        this._building = false;
+        this._rebuildIdleId = 0;
 
         this._treeChangedId = null;
         this._installedChangedId = null;
@@ -57,9 +53,6 @@ export class ModuleAppmenu {
         this._appmenuShowEnableChangedId = null;
     }
 
-    /**
-     * @brief Create the panel button, load the menu tree and build the menu
-     */
     enable() {
         if (!Main.panel) {
             return;
@@ -77,8 +70,9 @@ export class ModuleAppmenu {
         Main.panel.menuManager.addMenu(this._menu);
         this._button.setMenu(this._menu);
 
-        const index = Main.sessionMode.panel.left.indexOf('activities') + 1;
-        Main.panel.addToStatusArea('visual-tweak-appmenu', this._button, index, 'left');
+        const kbIndex = Main.sessionMode.panel.left.indexOf('activities');
+        const index = kbIndex >= 0 ? kbIndex + 1 : 0;
+        Main.panel.addToStatusArea(PROXY_MENU_NAME, this._button, index, 'left');
 
         this._appmenuShowEnableChangedId = this._settings.connect(
             'changed::appmenu-show-enable', () => {
@@ -107,19 +101,19 @@ export class ModuleAppmenu {
             });
 
         this._themeChangedId = St.TextureCache.get_default().connect('icon-theme-changed', () => {
-            if (this._menu && !this._menu.isOpen) {
-                this._dirty = true;
-            } else if (this._menu && this._menu.isOpen) {
+            if (!this._menu) {
+                return;
+            }
+            if (this._menu.isOpen) {
                 this._refreshVisibleIcons();
+            } else {
+                this._dirty = true;
             }
         });
 
         this._rebuild();
     }
 
-    /**
-     * @brief Apply visibility of the appmenu button based on appmenu-show-enable
-     */
     _applyVisibility() {
         if (!this._button) {
             return;
@@ -131,30 +125,11 @@ export class ModuleAppmenu {
         }
     }
 
-    /**
-     * @brief Called when overview is showing
-     */
-    onOverviewShowing() {
-    }
-
-    /**
-     * @brief Called when overview is hidden
-     */
-    onOverviewHidden() {
-    }
-
-    /**
-     * @brief Resolve the menu basename using XDG_MENU_PREFIX
-     * @return {string} The menu basename such as gnome-applications.menu
-     */
     _getMenuBasename() {
         const prefix = GLib.getenv('XDG_MENU_PREFIX') || '';
         return `${prefix}applications.menu`;
     }
 
-    /**
-     * @brief Load the applications menu tree using GMenu.Tree
-     */
     _loadTree() {
         try {
             const basename = this._getMenuBasename();
@@ -166,9 +141,6 @@ export class ModuleAppmenu {
         }
     }
 
-    /**
-     * @brief Build the static two-pane layout inside a popup menu section
-     */
     _buildLayout() {
         const section = new PopupMenu.PopupMenuSection();
         this._menu.addMenuItem(section);
@@ -211,16 +183,12 @@ export class ModuleAppmenu {
         this._mainBox.add_child(this._applistScroll);
     }
 
-    /**
-     * @brief Clear and rebuild the whole menu asynchronously to avoid blocking
-     */
     _rebuild() {
-        if (!this._menu || this._rebuildScheduled || this._building) {
+        if (!this._menu || this._rebuildIdleId) {
             return;
         }
-        this._rebuildScheduled = true;
-        GLib.idle_add(GLib.PRIORITY_DEFAULT, () => {
-            this._rebuildScheduled = false;
+        this._rebuildIdleId = GLib.idle_add(GLib.PRIORITY_DEFAULT, () => {
+            this._rebuildIdleId = 0;
             if (this._menu) {
                 this._doRebuild();
             }
@@ -228,93 +196,72 @@ export class ModuleAppmenu {
         });
     }
 
-    /**
-     * @brief Perform the actual two-pane rebuild from the loaded menu tree
-     */
     _doRebuild() {
-        if (!this._menu || this._building) {
+        if (!this._menu) {
             return;
         }
-        this._building = true;
 
-        try {
-            this._categoryBox.destroy_all_children();
-            this._applistBox.destroy_all_children();
-            this._categoryButtons.clear();
-            this._appItems.clear();
-            this._categoryLabels.clear();
-            this._activeCategory = null;
+        this._categoryBox.destroy_all_children();
+        this._applistBox.destroy_all_children();
+        this._categoryButtons.clear();
+        this._appItems.clear();
+        this._activeCategory = null;
 
-            this._applicationsByCategory.clear();
+        this._applicationsByCategory.clear();
 
-            this._addCategoryButton(APPMENU_SET_FAVORITES_KEY, _('Favorites'),
-                () => this._getFavorites());
+        this._addCategoryButton(APPMENU_SET_FAVORITES_KEY, _('Favorites'),
+            () => this._getFavorites());
 
-            if (this._tree) {
-                this._tree.load_sync();
-                const root = this._tree.get_root_directory();
-                const iter = root.iter();
-                let type;
-                while ((type = iter.next()) !== GMenu.TreeItemType.INVALID) {
-                    if (type !== GMenu.TreeItemType.DIRECTORY) {
-                        continue;
-                    }
-                    const dir = iter.get_directory();
-                    if (dir.get_is_nodisplay()) {
-                        continue;
-                    }
-                    const menuId = dir.get_menu_id();
-                    const label = dir.get_name();
-                    this._applicationsByCategory.set(menuId, []);
-                    this._loadCategory(menuId, dir);
-                    const apps = this._applicationsByCategory.get(menuId);
-                    if (apps && apps.length > 0) {
-                        this._categoryLabels.set(menuId, label);
-                        this._addCategoryButton(menuId, label, () => apps);
-                    }
+        if (this._tree) {
+            this._tree.load_sync();
+            const root = this._tree.get_root_directory();
+            const iter = root.iter();
+            let type;
+            while ((type = iter.next()) !== GMenu.TreeItemType.INVALID) {
+                if (type !== GMenu.TreeItemType.DIRECTORY) {
+                    continue;
+                }
+                const dir = iter.get_directory();
+                if (dir.get_is_nodisplay()) {
+                    continue;
+                }
+                const menuId = dir.get_menu_id();
+                const label = dir.get_name();
+                this._applicationsByCategory.set(menuId, []);
+                this._loadCategory(menuId, dir);
+                const apps = this._applicationsByCategory.get(menuId);
+                if (apps && apps.length > 0) {
+                    this._addCategoryButton(menuId, label, () => apps);
                 }
             }
-
-            this._selectCategory(APPMENU_SET_FAVORITES_KEY);
-
-            this._applyFixedMenuHeight();
-            this._dirty = false;
-        } catch (e) {
-            logError(e, 'VisualTweak: rebuild appmenu failed');
-        } finally {
-            this._building = false;
         }
+
+        this._selectCategory(APPMENU_SET_FAVORITES_KEY);
+
+        this._applyFixedMenuHeight();
+        this._dirty = false;
     }
 
-    /**
-     * @brief Refresh icons of currently displayed items instantly
-     */
     _refreshVisibleIcons() {
         for (const [appId, button] of this._appItems) {
-            try {
-                const app = Shell.AppSystem.get_default().lookup_app(appId);
-                if (!app) continue;
+            const app = Shell.AppSystem.get_default().lookup_app(appId);
+            if (!app) {
+                continue;
+            }
 
-                const info = app.get_app_info();
-                const gicon = info.get_icon() ?? Gio.ThemedIcon.new('application-x-executable');
+            const info = app.get_app_info();
+            const gicon = info?.get_icon() ?? Gio.ThemedIcon.new('application-x-executable');
 
-                const box = button.get_child();
-                if (box) {
-                    const icon = box.get_first_child();
-                    if (icon && icon instanceof St.Icon) {
-                        icon.gicon = gicon;
-                    }
+            const box = button.get_child();
+            if (box) {
+                const icon = box.get_first_child();
+                if (icon && icon instanceof St.Icon) {
+                    icon.gicon = gicon;
                 }
-            } catch (e) {
             }
         }
     }
 
-    /**
-     * @brief Recursively load applications of a category directory
-     * @param {string} menuId Category id used as the key in applicationsByCategory
-     * @param {GMenu.TreeDirectory} dir GMenu.TreeDirectory to iterate
-     */
     _loadCategory(menuId, dir) {
         const list = this._applicationsByCategory.get(menuId);
         if (!list) {
@@ -332,8 +279,9 @@ export class ModuleAppmenu {
                 } catch (e) {
                     continue;
                 }
-                const app = this._resolveApp(id, entry);
-                if (app && app.get_app_info().should_show()) {
+                const app = Shell.AppSystem.get_default().lookup_app(id);
+                const info = app?.get_app_info();
+                if (app && info?.should_show()) {
                     list.push(app);
                 }
             } else if (type === GMenu.TreeItemType.SEPARATOR) {
@@ -347,31 +295,6 @@ export class ModuleAppmenu {
         }
     }
 
-    /**
-     * @brief Resolve a Shell.App from a desktop file id, with fallback
-     * @param {string} id The desktop file id
-     * @param {GMenu.TreeEntry} entry The GMenu.TreeEntry
-     * @return {Shell.App|null} Shell.App instance or null
-     */
-    _resolveApp(id, entry) {
-        try {
-            const appSys = Shell.AppSystem.get_default();
-            let app = appSys.lookup_app(id);
-            if (!app) {
-                const info = entry.get_app_info();
-                if (info) {
-                    app = new Shell.App({app_info: info});
-                }
-            }
-            return app;
-        } catch (e) {
-            return null;
-        }
-    }
-
-    /**
-     * @brief Apply a fixed menu height based on the category count
-     */
     _applyFixedMenuHeight() {
         if (!this._applistScroll) {
             return;
@@ -385,19 +308,9 @@ export class ModuleAppmenu {
         const categoryListHeight = APPMENU_AREA_COUNT_ITEM * count;
         const menuHeight = Math.round(categoryListHeight * APPMENU_AREA_HEIGHT_FACTOR);
 
-        try {
-            this._applistScroll.set_height(menuHeight);
-            this._applistScroll.set_style(`min-height: ${menuHeight}px; max-height: ${menuHeight}px;`);
-        } catch (e) {
-        }
+        this._applistScroll.set_height(menuHeight);
     }
 
-    /**
-     * @brief Add a category button to the left pane, hovering switches apps
-     * @param {string} key Category key, either APPMENU_SET_FAVORITES_KEY or a menu id
-     * @param {string} label Category display label
-     * @param {Function} getApps Function returning the app array for this category
-     */
     _addCategoryButton(key, label, getApps) {
         const button = new St.Button({
             style_class: 'appmenu-category-button',
@@ -408,10 +321,10 @@ export class ModuleAppmenu {
         });
         const text = new St.Label({
             text: label,
+            style_class: 'appmenu-category-label',
             y_align: Clutter.ActorAlign.CENTER,
             x_align: Clutter.ActorAlign.START,
             x_expand: true,
-            style: 'text-align: left;',
         });
         button.set_child(text);
 
@@ -425,10 +338,6 @@ export class ModuleAppmenu {
         this._categoryButtons.set(key, { button, label, getApps });
     }
 
-    /**
-     * @brief Select a category and populate the right pane app list
-     * @param {string} key Category key, either APPMENU_SET_FAVORITES_KEY or a menu id
-     */
     _selectCategory(key) {
         if (this._activeCategory === key) {
             return;
@@ -450,7 +359,7 @@ export class ModuleAppmenu {
         if (key === APPMENU_SET_FAVORITES_KEY) {
             apps = this._getFavorites();
         } else {
-            apps = this._applicationsByCategory.get(key) ?? [];
+            apps = this._applicationsByCategory.get(key);
         }
 
         if (!apps || apps.length === 0) {
@@ -466,10 +375,6 @@ export class ModuleAppmenu {
         }
     }
 
-    /**
-     * @brief Create a thin separator row in the app list
-     * @return {St.Widget} St.Widget instance
-     */
     _createSeparator() {
         const sep = new St.Widget({
             style_class: 'appmenu-applist-separator',
@@ -480,11 +385,6 @@ export class ModuleAppmenu {
         return sep;
     }
 
-    /**
-     * @brief Create a single app list row with icon and label, left aligned
-     * @param {Shell.App} app Shell.App instance
-     * @return {St.Button} St.Button instance
-     */
     _createAppItem(app) {
         const button = new St.Button({
             style_class: 'appmenu-applist-item',
@@ -503,7 +403,7 @@ export class ModuleAppmenu {
         });
 
         const info = app.get_app_info();
-        const gicon = info.get_icon() ?? Gio.ThemedIcon.new('application-x-executable');
+        const gicon = info?.get_icon() ?? Gio.ThemedIcon.new('application-x-executable');
         const icon = new St.Icon({
             gicon: gicon,
             icon_size: APPMENU_ITEM_ICON_SIZE,
@@ -519,7 +419,6 @@ export class ModuleAppmenu {
             y_align: Clutter.ActorAlign.CENTER,
             x_align: Clutter.ActorAlign.START,
             x_expand: true,
-            style: 'text-align: left;',
         });
         box.add_child(label);
 
@@ -529,10 +428,6 @@ export class ModuleAppmenu {
         return button;
     }
 
-    /**
-     * @brief Get favorite apps as Shell.App list
-     * @return {Shell.App[]} Array of Shell.App instances
-     */
     _getFavorites() {
         const ids = global.settings.get_strv('favorite-apps');
         const appSys = Shell.AppSystem.get_default();
@@ -546,10 +441,6 @@ export class ModuleAppmenu {
         return result;
     }
 
-    /**
-     * @brief Launch an app, opening a new window, hiding overview and closing menu
-     * @param {Shell.App} app Shell.App instance
-     */
     _launch(app) {
         try {
             app.open_new_window(-1);
@@ -559,13 +450,17 @@ export class ModuleAppmenu {
         if (this._menu) {
             this._menu.close();
         }
-        Main.overview.hide();
+        if (Main.overview.visible) {
+            Main.overview.hide();
+        }
     }
 
-    /**
-     * @brief Disconnect signals, destroy widgets and release resources
-     */
     disable() {
+        if (this._rebuildIdleId) {
+            GLib.Source.remove(this._rebuildIdleId);
+            this._rebuildIdleId = 0;
+        }
+
         if (this._appmenuShowEnableChangedId) {
             this._settings.disconnect(this._appmenuShowEnableChangedId);
             this._appmenuShowEnableChangedId = null;
@@ -598,14 +493,9 @@ export class ModuleAppmenu {
         }
 
         this._tree = null;
-        this._categoryButtons.clear();
         this._categoryButtons = null;
-        this._appItems.clear();
         this._appItems = null;
-        this._applicationsByCategory.clear();
         this._applicationsByCategory = null;
-        this._categoryLabels.clear();
-        this._categoryLabels = null;
         this._settings = null;
     }
 }

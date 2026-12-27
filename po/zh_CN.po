@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 05:12+0800\n"
-"PO-Revision-Date: 2026-12-15 05:16+0800\n"
+"POT-Creation-Date: 2026-12-28 02:59+0800\n"
+"PO-Revision-Date: 2026-12-28 03:15+0800\n"
 "Last-Translator: Rick Wu <bleakwind@qq.com>\n"
 "Language-Team: Chinese (simplified) <i18n-zh@googlegroups.com>\n"
 "Language: zh_CN\n"
@@ -16,406 +16,483 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: prefs.js:32 prefs.js:72
+#: prefs.js:34 prefs.js:69
 msgid "Visual Tweak"
 msgstr "Visual Tweak"
 
-#: prefs.js:87
-msgid "Panel Beautify:"
-msgstr "面板美化:"
+#: prefs.js:82
+msgid "Panel"
+msgstr "面板"
+
+#: prefs.js:83
+msgid "Window"
+msgstr "窗口"
+
+#: prefs.js:84
+msgid "Dock"
+msgstr "Dock"
+
+#: prefs.js:85
+msgid "Clock"
+msgstr "时钟"
+
+#: prefs.js:86
+msgid "Appmenu"
+msgstr "菜单"
+
+#: prefs.js:87 module_proxy.js:367
+msgid "Proxy"
+msgstr "代理"
 
 #: prefs.js:88
+msgid "About"
+msgstr "关于"
+
+#: prefs.js:142
+msgid "Panel Beautification:"
+msgstr "面板美化"
+
+#: prefs.js:143
 msgid "Configure some panel beautification effects"
 msgstr "配置面板美化的一些效果"
 
-#: prefs.js:92
-msgid "Enable Panel Beautify"
+#: prefs.js:148
+msgid "Enable Panel Beautification"
 msgstr "启用面板美化"
 
-#: prefs.js:93
+#: prefs.js:149
 msgid "When enabled, the panel applies beautification effects"
 msgstr "开启后，面板会应用美化效果"
 
-#: prefs.js:101
+#: prefs.js:154
 msgid "Panel Background Opacity"
 msgstr "面板背景透明度"
 
-#: prefs.js:102
+#: prefs.js:155
 msgid "Opacity of the panel background, 0 = fully transparent, 100 = fully opaque"
 msgstr "面板背景的透明度，0 = 全透明，100 = 完全不透明"
 
-#: prefs.js:108
+#: prefs.js:161
 msgid "Custom Background Color"
 msgstr "自定义背景颜色"
 
-#: prefs.js:109
+#: prefs.js:162
 msgid "When enabled, the panel background uses the color specified below"
 msgstr "开启后，面板背景使用下方指定的颜色"
 
-#: prefs.js:117
+#: prefs.js:167
 msgid "Background Color"
 msgstr "背景颜色值"
 
-#: prefs.js:118
+#: prefs.js:168
 msgid "Panel background color in hexadecimal format, e.g. #000000 or #1c1c1c"
 msgstr "面板背景颜色，十六进制格式，例如 #000000 或 #1c1c1c"
 
-#: prefs.js:129
+#: prefs.js:175
 msgid "Custom Text Color"
 msgstr "自定义文字颜色"
 
-#: prefs.js:130
+#: prefs.js:176
 msgid "When enabled, the panel text uses the color specified below"
 msgstr "开启后，面板文字使用下方指定的颜色"
 
-#: prefs.js:138
+#: prefs.js:181
 msgid "Text Color"
 msgstr "文字颜色值"
 
-#: prefs.js:139
+#: prefs.js:182
 msgid "Panel text color in hexadecimal format, e.g. #ffffff or #ececec"
 msgstr "面板文字颜色，十六进制格式，例如 #ffffff 或 #ececec"
 
-#: prefs.js:150
-msgid "Panel"
-msgstr "面板美化"
-
-#: prefs.js:156
+#: prefs.js:194
 msgid "Window Effects:"
 msgstr "窗口效果:"
 
-#: prefs.js:157
+#: prefs.js:195
 msgid "Configure some window operation effects"
 msgstr "配置窗口操作的一些效果"
 
-#: prefs.js:161
+#: prefs.js:200
 msgid "Enable Window Open Effect"
 msgstr "启用窗口打开效果"
 
-#: prefs.js:162
-msgid "When enabled, play animation effect when opening window"
+#: prefs.js:201
+msgid "When enabled, play an animation when a window opens"
 msgstr "启用后，打开窗口时播放动画效果"
 
-#: prefs.js:168
+#: prefs.js:206
 msgid "Window Open Effect Type"
 msgstr "窗口打开效果类型"
 
-#: prefs.js:169
-msgid "Select window open animation effect"
+#: prefs.js:207
+msgid "Select the window open animation effect"
 msgstr "选择窗口打开动画效果"
 
-#: prefs.js:172 prefs.js:175 prefs.js:219 prefs.js:222
+#: prefs.js:209 prefs.js:227
 msgid "TV Effect"
 msgstr "电视效果"
 
-#: prefs.js:173 prefs.js:176 prefs.js:220 prefs.js:223
+#: prefs.js:210 prefs.js:228
 msgid "Blinds Effect"
 msgstr "百叶窗效果"
 
-#: prefs.js:208
+#: prefs.js:218
 msgid "Enable Window Close Effect"
 msgstr "启用窗口关闭效果"
 
-#: prefs.js:209
-msgid "When enabled, play animation effect when closing window"
+#: prefs.js:219
+msgid "When enabled, play an animation when a window closes"
 msgstr "启用后，关闭窗口时播放动画效果"
 
-#: prefs.js:215
+#: prefs.js:224
 msgid "Window Close Effect Type"
 msgstr "窗口关闭效果类型"
 
-#: prefs.js:216
-msgid "Select window close animation effect"
+#: prefs.js:225
+msgid "Select the window close animation effect"
 msgstr "选择窗口关闭动画效果"
 
-#: prefs.js:255
+#: prefs.js:236
 msgid "Enable Window Minimize Effect"
 msgstr "启用窗口最小化效果"
 
-#: prefs.js:256
-msgid "When enabled, play animation effect when minimizing window"
+#: prefs.js:237
+msgid "When enabled, play an animation when a window is minimized"
 msgstr "启用后，最小化窗口时播放动画效果"
 
-#: prefs.js:262
+#: prefs.js:242
 msgid "Window Minimize Effect Type"
 msgstr "窗口最小化效果类型"
 
-#: prefs.js:263
-msgid "Select window minimize animation effect"
+#: prefs.js:243
+msgid "Select the window minimize animation effect"
 msgstr "选择窗口最小化动画效果"
 
-#: prefs.js:266 prefs.js:269 prefs.js:313 prefs.js:316
+#: prefs.js:245 prefs.js:263
 msgid "Genie Effect"
 msgstr "神灯效果"
 
-#: prefs.js:267 prefs.js:270 prefs.js:314 prefs.js:317
+#: prefs.js:246 prefs.js:264
 msgid "Scale Effect"
 msgstr "缩放效果"
 
-#: prefs.js:302
+#: prefs.js:254
 msgid "Enable Window Unminimize Effect"
 msgstr "启用窗口还原效果"
 
-#: prefs.js:303
-msgid "When enabled, play animation effect when restoring window"
+#: prefs.js:255
+msgid "When enabled, play an animation when a window is restored"
 msgstr "启用后，还原窗口时播放动画效果"
 
-#: prefs.js:309
+#: prefs.js:260
 msgid "Window Unminimize Effect Type"
 msgstr "窗口还原效果类型"
 
-#: prefs.js:310
-msgid "Select window unminimize animation effect"
+#: prefs.js:261
+msgid "Select the window unminimize animation effect"
 msgstr "选择窗口还原动画效果"
 
-#: prefs.js:349
-msgid "Window"
-msgstr "窗口效果"
-
-#: prefs.js:355
+#: prefs.js:277
 msgid "Dock Settings:"
 msgstr "Dock配置:"
 
-#: prefs.js:356
+#: prefs.js:278
 msgid "Show the dock when the pointer touches the bottom edge of the screen"
 msgstr "鼠标触碰屏幕底边时显示Dock"
 
-#: prefs.js:360
+#: prefs.js:283
 msgid "Enable Dock"
 msgstr "打开Dock"
 
-#: prefs.js:361
+#: prefs.js:284
 msgid "When enabled, the dock is shown when the pointer touches the bottom edge of the screen"
 msgstr "启用后，当鼠标触碰屏幕底边时会显示Dock"
 
-#: prefs.js:368
+#: prefs.js:288
 msgid "Dock Icon Size"
 msgstr "Dock图标尺寸"
 
-#: prefs.js:369
+#: prefs.js:289
 msgid "Size of the dock icons in pixels"
 msgstr "Dock图标按像素尺寸"
 
-#: prefs.js:443
+#: prefs.js:360
 msgid "Dock Background Color"
 msgstr "Dock背景颜色"
 
-#: prefs.js:444
+#: prefs.js:361
 msgid "Dock background color in hexadecimal format, e.g. #000000 or #1c1c1c"
 msgstr "Dock背景颜色，十六进制格式，例如 #000000 或 #1c1c1c"
 
-#: prefs.js:451
+#: prefs.js:367
 msgid "Dock Background Opacity"
 msgstr "Dock背景透明度"
 
-#: prefs.js:452
+#: prefs.js:368
 msgid "Opacity of the dock background, 0 = fully transparent, 100 = fully opaque"
 msgstr "Dock背景的透明度，0 = 全透明，100 = 完全不透明"
 
-#: prefs.js:467
-msgid "Dock"
-msgstr "Dock配置"
-
-#: prefs.js:473
+#: prefs.js:383
 msgid "Clock Format:"
 msgstr "时钟定制:"
 
-#: prefs.js:474
+#: prefs.js:384
 msgid "Customize the format of the panel clock"
 msgstr "定制顶部面板时钟"
 
-#: prefs.js:478
+#: prefs.js:389
 msgid "Enable Clock Format"
 msgstr "打开时钟定制"
 
-#: prefs.js:479
+#: prefs.js:390
 msgid "When enabled, the panel clock uses the custom format specified"
 msgstr "启用后，面板时钟将使用指定的自定义格式"
 
-#: prefs.js:485
+#: prefs.js:394
 msgid "Clock Format"
 msgstr "时钟格式"
 
-#: prefs.js:486
+#: prefs.js:395
 msgid "Custom clock format using strftime-style specifiers, e.g. %Y-%m-%d %H:%M or %H:%M:%S"
 msgstr "使用 strftime 风格格式符的自定义时钟格式，例如 %Y-%m-%d %H:%M 或 %H:%M:%S"
 
-#: prefs.js:506 prefs.js:535
+#: prefs.js:415 prefs.js:444 prefs.js:619 prefs.js:646 prefs.js:691
+#: prefs.js:719 prefs.js:764 prefs.js:791
 msgid "Edit"
 msgstr "编辑"
 
-#: prefs.js:518
+#: prefs.js:427 prefs.js:630 prefs.js:702 prefs.js:775
 msgid "Apply"
 msgstr "应用"
 
-#: prefs.js:567
+#: prefs.js:476
 msgid "Year (4-digit)"
 msgstr "年（4位）"
 
-#: prefs.js:567
+#: prefs.js:476
 msgid "Year (2-digit)"
 msgstr "年（2位）"
 
-#: prefs.js:567
+#: prefs.js:476
 msgid "Month (01-12)"
 msgstr "月（01-12）"
 
-#: prefs.js:568
+#: prefs.js:477
 msgid "Day (01-31)"
 msgstr "日（01-31）"
 
-#: prefs.js:568
+#: prefs.js:477
 msgid "Day (1-31)"
 msgstr "日（1-31）"
 
-#: prefs.js:568
+#: prefs.js:477
 msgid "Hour, 24h (00-23)"
 msgstr "时，24小时制（00-23）"
 
-#: prefs.js:569
+#: prefs.js:478
 msgid "Hour, 12h (01-12)"
 msgstr "时，12小时制（01-12）"
 
-#: prefs.js:569
+#: prefs.js:478
 msgid "Minute (00-59)"
 msgstr "分（00-59）"
 
-#: prefs.js:569
+#: prefs.js:478
 msgid "Second (00-59)"
 msgstr "秒（00-59）"
 
-#: prefs.js:570
+#: prefs.js:479
 msgid "AM/PM"
 msgstr "上午/下午"
 
-#: prefs.js:570
+#: prefs.js:479
 msgid "Weekday (full)"
 msgstr "星期（全称）"
 
-#: prefs.js:570
+#: prefs.js:479
 msgid "Weekday (short)"
 msgstr "星期（缩写）"
 
-#: prefs.js:571
+#: prefs.js:480
 msgid "Month name (full)"
 msgstr "月份名称（全称）"
 
-#: prefs.js:571
+#: prefs.js:480
 msgid "Month name (short)"
 msgstr "月份名称（缩写）"
 
-#: prefs.js:571
+#: prefs.js:480
 msgid "Day of year (001-366)"
 msgstr "一年中的第几天（001-366）"
 
-#: prefs.js:572
+#: prefs.js:481
 msgid "Weekday (1-7, Mon=1)"
 msgstr "星期（1-7，周一=1）"
 
-#: prefs.js:572
+#: prefs.js:481
 msgid "Weekday (0-6, Sun=0)"
 msgstr "星期（0-6，周日=0）"
 
-#: prefs.js:572
+#: prefs.js:481
 msgid "ISO week number (01-53)"
 msgstr "ISO 周数（01-53）"
 
-#: prefs.js:573
+#: prefs.js:482
 msgid "Time zone name"
 msgstr "时区名称"
 
-#: prefs.js:573
+#: prefs.js:482
 msgid "Time zone offset (+hhmm)"
 msgstr "时区偏移（+hhmm）"
 
-#: prefs.js:573
+#: prefs.js:482
 msgid "Literal %"
 msgstr "字面量 %"
 
-#: prefs.js:594
+#: prefs.js:512
 msgid "Format Specifiers"
 msgstr "格式符"
 
-#: prefs.js:612
-msgid "Clock"
-msgstr "时钟定制"
-
-#: prefs.js:618
+#: prefs.js:533
 msgid "Appmenu Settings:"
 msgstr "应用菜单:"
 
-#: prefs.js:619
+#: prefs.js:534
 msgid "Show the application menu button in the top panel"
 msgstr "在顶部面板显示应用菜单按钮"
 
-#: prefs.js:623
+#: prefs.js:539
 msgid "Enable Appmenu"
 msgstr "打开应用菜单"
 
-#: prefs.js:624
+#: prefs.js:540
 msgid "When enabled, show the application menu button in the top panel"
 msgstr "启用后，在顶部面板显示应用菜单按钮"
 
-#: prefs.js:630
-msgid "Appmenu"
-msgstr "应用菜单"
+#: prefs.js:550
+msgid "Proxy Settings:"
+msgstr "代理设置："
 
-#: prefs.js:636
+#: prefs.js:551
+msgid "Configure the proxy button and its connection settings"
+msgstr "配置代理按钮及其连接设置"
+
+#: prefs.js:556
+msgid "Enable Proxy Switching"
+msgstr "启用代理切换"
+
+#: prefs.js:557
+msgid "When enabled, show the proxy button in the top panel"
+msgstr "启用后，在顶部面板显示代理按钮"
+
+#: prefs.js:562
+msgid "Proxy Mode"
+msgstr "代理模式"
+
+#: prefs.js:563
+msgid "Select the proxy mode"
+msgstr "选择代理模式"
+
+#: prefs.js:572
+msgid "none"
+msgstr "无"
+
+#: prefs.js:573
+msgid "manual"
+msgstr "手动"
+
+#: prefs.js:574
+msgid "auto"
+msgstr "自动"
+
+#: prefs.js:601
+msgid "Proxy Host"
+msgstr "代理主机"
+
+#: prefs.js:602
+msgid "Manual proxy host, e.g. 127.0.0.1"
+msgstr "手动代理主机，例如 127.0.0.1"
+
+#: prefs.js:673
+msgid "Proxy Port"
+msgstr "代理端口"
+
+#: prefs.js:674
+msgid "Manual proxy port, 0 means disabled"
+msgstr "手动代理端口，0 表示禁用"
+
+#: prefs.js:746
+msgid "Autoconfig URL"
+msgstr "自动配置 URL"
+
+#: prefs.js:747
+msgid "URL used in auto proxy mode, e.g. http://example.com/proxy.pac"
+msgstr "自动代理模式下使用的 URL，例如 http://example.com/proxy.pac"
+
+#: prefs.js:824
 msgid "About Extension:"
 msgstr "关于扩展:"
 
-#: prefs.js:637
+#: prefs.js:825
 msgid "Visual Tweak customizes some display effects of GNOME Shell"
 msgstr "Visual Tweak 可定制 GNOME Shell 的一些显示效果"
 
-#: prefs.js:641
+#: prefs.js:829
 msgid "Homepage"
 msgstr "主页"
 
-#: prefs.js:650
-msgid "About"
-msgstr "关于扩展"
-
-#: module_dock.js:1236 module_dock.js:3339
+#: module_dock.js:880
 msgid "New Window"
 msgstr "新建窗口"
 
-#: module_dock.js:1242 module_dock.js:3350
+#: module_dock.js:886
 msgid "Unpin"
 msgstr "取消固定"
 
-#: module_dock.js:1242 module_dock.js:3350
+#: module_dock.js:886
 msgid "Pin"
 msgstr "固定"
 
-#: module_dock.js:1250 module_dock.js:3363
+#: module_dock.js:894
 msgid "Quit"
 msgstr "退出"
 
-#: module_dock.js:2573
+#: module_dock.js:1874
 msgid "Show Apps"
 msgstr "显示应用"
 
-#: module_dock.js:2633
+#: module_dock.js:1924
 msgid "Trash"
 msgstr "回收站"
 
-#: module_dock.js:2699
+#: module_dock.js:1974
 msgid "Empty Trash"
 msgstr "清空回收站"
 
-#: module_dock.js:3438 module_dock.js:3662
+#: module_dock.js:2349 module_dock.js:2436
 msgid "(Untitled Window)"
 msgstr "(无标题窗口)"
 
-#: module_dock.js:3728
+#: module_dock.js:2493
 msgid "[No Thumbnail]"
 msgstr "[无缩略图]"
 
-#: module_appmenu.js:70
+#: module_appmenu.js:63
 msgid "Apps"
 msgstr "应用"
 
-#: module_appmenu.js:250
+#: module_appmenu.js:212
 msgid "Favorites"
 msgstr "收藏"
+
+#: module_proxy.js:425
+msgid "Settings"
+msgstr "设置"
+
+#: module_proxy.js:535
+msgid "Manual"
+msgstr "手动"
+
+#: module_proxy.js:537
+msgid "Auto"
+msgstr "自动"

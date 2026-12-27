@@ -1,8 +1,10 @@
-/* ========================================================================
- * visual-tweak-panel
- * ======================================================================== */
+/* ====== visual-tweak-panel ====== */
 .visual-tweak-panel {
     background-color: rgba(0, 0, 0, 0.3);
+}
+
+.visual-tweak-panel .panel-button {
+    background-color: transparent;
 }
 .visual-tweak-panel .panel-button:hover {
     background-color: rgba(255, 255, 255, 0.3);
@@ -12,9 +14,23 @@
     background-color: rgba(255, 255, 255, 0.5);
 }
 
-/* ========================================================================
- * visual-tweak-dock-bar
- * ======================================================================== */
+.visual-tweak-panel .panel-button.clock-display {
+    background-color: transparent;
+    box-shadow: none;
+}
+.visual-tweak-panel .panel-button.clock-display .clock {
+    background-color: transparent;
+    box-shadow: none;
+}
+.visual-tweak-panel .panel-button.clock-display:hover .clock {
+    box-shadow: inset 0 0 0 100px rgba(255, 255, 255, 0.3);
+}
+.visual-tweak-panel .panel-button.clock-display:active .clock,
+.visual-tweak-panel .panel-button.clock-display:checked .clock {
+    box-shadow: inset 0 0 0 100px rgba(255, 255, 255, 0.5);
+}
+
+/* ====== visual-tweak-dock-bar ====== */
 .visual-tweak-dock-bar {
     padding: 4px 8px;
     spacing: 4px;
@@ -37,7 +53,7 @@
     color: #ffffff;
 }
 .visual-tweak-dock-bar .dock-bar-itembox {
-    margin: 0 0px;
+    margin: 0px 0px;
     border-radius: 10px;
 }
 .visual-tweak-dock-bar .dock-bar-itembox:hover {
@@ -60,9 +76,7 @@
     background-color: #ffffff;
 }
 
-/* ========================================================================
- * visual-tweak-dock-label
- * ======================================================================== */
+/* ====== visual-tweak-dock-label ====== */
 .visual-tweak-dock-label {
     font-size: 0.9em;
     color: #ffffff;
@@ -73,16 +87,23 @@
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
 }
 
-/* ========================================================================
- * visual-tweak-dock-menu
- * ======================================================================== */
+/* ====== visual-tweak-dock-menu ====== */
 .visual-tweak-dock-menu {
     min-width: 0;
-}
-.visual-tweak-dock-menu,
-.visual-tweak-dock-menu .popup-menu-content {
+    background-color: transparent;
     border: none;
     box-shadow: none;
+}
+.visual-tweak-dock-menu StBin {
+    background-color: transparent;
+    border: none;
+    box-shadow: none;
+}
+.visual-tweak-dock-menu .popup-menu-content {
+    background-color: rgb(255, 255, 255);
+    border: none;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    padding: 0px 10px 10px 10px;
 }
 .visual-tweak-dock-menu .dock-menu-item {
     border: none;
@@ -91,6 +112,9 @@
 }
 .visual-tweak-dock-menu .dock-menu-item:hover {
     background-color: rgba(0, 0, 0, 0.3);
+}
+.visual-tweak-dock-menu .dock-menu-item:first-child {
+    margin-top: 0;
 }
 .visual-tweak-dock-menu .dock-menu-winlist {
     border: none;
@@ -112,10 +136,54 @@
 .visual-tweak-dock-menu .dock-menu-closebtn .dock-menu-closeico {
     color: #000000;
 }
+.visual-tweak-dock-menu .dock-menu-separator {
+    padding: 0;
+    margin: 4px 0 4px 0;
+    min-height: 1px;
+}
+.visual-tweak-dock-menu .dock-menu-separator-line {
+    background-color: rgba(0, 0, 0, 0.2);
+}
+.visual-tweak-dock-menu .dock-menu-empty-row {
+    background-color: transparent;
+    padding: 0;
+    margin: 0;
+    margin-top: 10px;
+}
+.visual-tweak-dock-menu .dock-menu-empty-spacer {
+    background-color: transparent;
+    padding: 0;
+}
+.visual-tweak-dock-menu .dock-menu-text-row {
+    padding: 0;
+    margin: 0;
+    margin-top: 10px;
+}
+.visual-tweak-dock-menu .dock-menu-text-box {
+    padding: 10px;
+}
+.visual-tweak-dock-menu .dock-menu-text-label {
+    font-size: 0.85em;
+}
+.visual-tweak-dock-menu .dock-menu-thumb-row {
+    padding: 10px;
+    margin: 0;
+    margin-top: 10px;
+}
+.visual-tweak-dock-menu .dock-menu-thumb-box {
+    background-color: transparent;
+    border-radius: 4px;
+}
+.visual-tweak-dock-menu .dock-menu-thumb-placeholder {
+    font-size: 0.8em;
+    color: rgba(255, 255, 255, 0.8);
+}
+.visual-tweak-dock-menu .dock-menu-thumb-label {
+    font-size: 0.85em;
+    text-align: center;
+}
 
-/* ========================================================================
- * visual-tweak-appmenu
- * ======================================================================== */
+/* ====== visual-tweak-appmenu ====== */
 .visual-tweak-appmenu .popup-menu-content {
     padding: 10px;
 }
@@ -146,6 +214,9 @@
 .visual-tweak-appmenu .appmenu-category-button:active {
     background-color: rgba(0, 0, 0, 0.3);
 }
+.visual-tweak-appmenu .appmenu-category-label {
+    text-align: left;
+}
 .visual-tweak-appmenu .appmenu-applist-item {
     border-radius: 8px;
     border: none;
@@ -171,4 +242,30 @@
     background-color: rgba(0, 0, 0, 0.3);
     min-height: 1px;
     margin: 6px 0;
+}
+
+/* ====== visual-tweak-proxy ====== */
+.visual-tweak-proxy .popup-menu-title-box {
+    margin: 0px 0px;
+}
+.visual-tweak-proxy .popup-menu-title-label {
+    font-weight: bold;
+    font-size: 1.2em;
+    color: rgba(0, 0, 0, 0.3);
+}
+.visual-tweak-proxy .popup-menu-content {
+    padding: 6px;
+    width: 260px;
+}
+.visual-tweak-proxy .proxy-mode-value {
+    font-size: 0.9em;
+    color: rgba(0, 0, 0, 0.5);
+    margin-left: 12px;
+}
+.visual-tweak-proxy .popup-menu-item {
+    border-radius: 8px;
+}
+.visual-tweak-proxy .proxy-mode-icon {
+    icon-size: 16px;
+    margin-right: 6px;
 }

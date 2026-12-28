@@ -1,7 +1,7 @@
 /* vim: set expandtab tabstop=4 softtabstop=4 shiftwidth=4: */
 /**
  * +-------------------------------------------------------------------------+
- * | $Id: module_dock.js 2026-12-28 02:59:36 Bleakwind Exp $                 |
+ * | $Id: module_dock.js 2026-12-28 18:05:04 Bleakwind Exp $                 |
  * +-------------------------------------------------------------------------+
  * | Copyright (c) 2008-2026 Bleakwind(Rick Wu).                             |
  * +-------------------------------------------------------------------------+
@@ -85,6 +85,7 @@ export class ModuleDock {
         this._windowsChangedId = null;
         this._wmDestroyId = null;
         this._activeWorkspaceChangedId = null;
+        this._monitorsChangedId = null;
         this._mousePollId = null;
         this._dockEnterId = null;
         this._dockLeaveId = null;
@@ -254,9 +255,8 @@ export class ModuleDock {
         if (this._dragState !== 'idle') {
             return;
         }
-        // hide() + show() is the only reliable way to force a region recompute
-        // on GNOME 45+; the LayoutManager caches the input region across
-        // translation changes.
+        // LayoutManager caches input region across translation changes,
+        // so hide() + show() invalidates it
         this._dockBox.hide();
         if (this._inputRegionIdleId) {
             GLib.Source.remove(this._inputRegionIdleId);
@@ -303,12 +303,18 @@ export class ModuleDock {
     }
 
     _getWindowAppId(win) {
+        if (!win) {
+            return null;
+        }
         const app = Shell.WindowTracker.get_default().get_window_app(win);
         return app ? app.get_id() : null;
     }
 
     _isAppFocused(appId) {
         const fw = global.display.focus_window;
+        if (!fw) {
+            return false;
+        }
         return this._getWindowAppId(fw) === appId;
     }
 
@@ -608,8 +614,8 @@ export class ModuleDock {
 
             const [, dockY] = this._dockBox.get_transformed_position();
             if (Math.abs(dockY - shownY) > 1) {
-                // dock is not at its shown position yet; adjust so minimize
-                // animations still target the right spot
+                // dock not at shown position yet;
+                // adjust so minimize animations target the right spot
                 y = shownY + (y - dockY);
             }
 
@@ -732,12 +738,11 @@ export class ModuleDock {
         if (!this._dockBox) {
             return;
         }
+        if (!Main.layoutManager.primaryMonitor) {
+            return;
+        }
 
-        const monitor = Main.layoutManager.primaryMonitor;
-        const targetY = monitor.y + monitor.height - this._dockHeight - DOCK_SIZE_EDGE_GAP;
-
-        this._dockBox.set_height(this._dockHeight);
-        this._dockBox.set_y(targetY);
+        this._syncDockPosition();
         this._dockBox.translation_y = 0;
         this._dockBox.queue_relayout();
 
@@ -746,6 +751,20 @@ export class ModuleDock {
         }
 
         this._scheduleUpdateIconGeometries();
+    }
+
+    _syncDockPosition() {
+        if (!this._dockBox) {
+            return;
+        }
+        const monitor = Main.layoutManager.primaryMonitor;
+        if (!monitor) {
+            return;
+        }
+
+        const y = monitor.y + monitor.height - this._dockHeight - DOCK_SIZE_EDGE_GAP;
+        this._dockBox.set_height(this._dockHeight);
+        this._dockBox.set_y(y);
     }
 
     _createDock() {
@@ -771,6 +790,8 @@ export class ModuleDock {
             affectsStruts: false,
             trackFullscreen: true,
         });
+
+        this._syncDockPosition();
 
         this._dockBox.translation_y = this._dockHeight + DOCK_SIZE_EDGE_GAP;
         this._visible = false;
@@ -1219,7 +1240,13 @@ export class ModuleDock {
             return;
         }
 
+        const monitor = Main.layoutManager.primaryMonitor;
+        if (!monitor) {
+            return;
+        }
+
         if (this._inOverview) {
+            this._syncDockPosition();
             this._dockBox.translation_y = 0;
             this._dockBox.queue_relayout();
             if (this._labelActor?.visible && !this._showing) {
@@ -1229,12 +1256,9 @@ export class ModuleDock {
             return;
         }
 
-        const monitor = Main.layoutManager.primaryMonitor;
-        const y = monitor.y + monitor.height - this._dockHeight - DOCK_SIZE_EDGE_GAP;
-        const newTy = this._visible ? 0 : (this._dockHeight + DOCK_SIZE_EDGE_GAP);
-        this._dockBox.set_height(this._dockHeight);
-        this._dockBox.set_y(y);
+        this._syncDockPosition();
 
+        const newTy = this._visible ? 0 : (this._dockHeight + DOCK_SIZE_EDGE_GAP);
         if (Math.abs(this._dockBox.translation_y - newTy) > 0.5) {
             this._dockBox.translation_y = newTy;
             this._refreshInputRegion();
@@ -1285,6 +1309,13 @@ export class ModuleDock {
                 this._scheduleRefreshDockItems();
             });
         }
+        if (!this._monitorsChangedId) {
+            this._monitorsChangedId = Main.layoutManager.connect('monitors-changed', () => {
+                this._syncDockPosition();
+                this._scheduleLayout();
+                this._scheduleUpdateIconGeometries();
+            });
+        }
     }
 
     _disconnectMonitor() {
@@ -1311,6 +1342,10 @@ export class ModuleDock {
         if (this._activeWorkspaceChangedId) {
             global.workspace_manager.disconnect(this._activeWorkspaceChangedId);
             this._activeWorkspaceChangedId = null;
+        }
+        if (this._monitorsChangedId) {
+            Main.layoutManager.disconnect(this._monitorsChangedId);
+            this._monitorsChangedId = null;
         }
     }
 
@@ -1520,9 +1555,7 @@ export class ModuleDock {
         }
     }
 
-    // true when the pointer is inside the dock actor bounds.
-    // hotArea also accepts the full-width bottom strip; menus also accepts
-    // open context menus.
+    // hit test for the dock; hotArea widens to the full-width bottom strip, menus includes open context menus
     _isPointerInDock(x, y, hotArea = false, menus = false) {
         if (this._dockBox) {
             if (hotArea && this._visible) {
@@ -1609,6 +1642,10 @@ export class ModuleDock {
 
         this._hideLabel();
 
+        // base y may have been reset by LayoutManager while hidden;
+        // resync before showing
+        this._syncDockPosition();
+
         this._visible = true;
         this._dockBox.reactive = true;
 
@@ -1617,9 +1654,8 @@ export class ModuleDock {
         this._dockBox.queue_relayout();
         this._refreshInputRegion();
 
-        // defer geometry update until the input-region refresh shows the dock
-        // again; otherwise get_transformed_position() returns hidden
-        // coordinates and minimize animations shrink to the wrong spot
+        // dock stays hidden until input-region refresh idle runs;
+        // defer geometry so minimize animations don't target hidden coords
         GLib.idle_add(GLib.PRIORITY_DEFAULT, () => {
             if (this._dockBox) {
                 this._scheduleUpdateIconGeometries();
@@ -2074,9 +2110,8 @@ export class ModuleDock {
             itemBox._draggable = DND.makeDraggable(itemBox, {
                 restoreOnSuccess: true,
             });
-            // drag-end fires on success, cancel and timeout alike, so the
-            // source actor opacity is always restored even when acceptDrop
-            // is never reached (pointer released outside the dock)
+            // drag-end fires on success, cancel, and timeout alike;
+            // restore source actor opacity here in case acceptDrop is never reached
             itemBox._draggable.connect('drag-end', () => {
                 this._endDrag();
                 this._flushPendingRefreshAfterDrag();
@@ -2786,18 +2821,15 @@ export class ModuleDock {
 
         const win = windows[startIndex];
 
-        if (win.minimized) {
-            win.unminimize();
-        }
-        win.activate(global.get_current_time());
+        Main.activateWindow(win, global.get_current_time());
 
         this._windowCycleCursor.set(appId, win.get_id());
         this._shiftClickCursor.delete(appId);
     }
 
     _destroyDock() {
-        // stop async sources and in-flight interactions first so no callback
-        // fires while we are tearing down widgets
+        // stop async sources and in-flight interactions first;
+        // no callback may fire while widgets are torn down
         this._cancelHide();
         this._cancelShiftClick();
         this._endDrag();

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 02:59+0800\n"
+"POT-Creation-Date: 2026-12-28 18:10+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -442,39 +442,39 @@ msgstr ""
 msgid "Homepage"
 msgstr ""
 
-#: module_dock.js:880
+#: module_dock.js:901
 msgid "New Window"
 msgstr ""
 
-#: module_dock.js:886
+#: module_dock.js:907
 msgid "Unpin"
 msgstr ""
 
-#: module_dock.js:886
+#: module_dock.js:907
 msgid "Pin"
 msgstr ""
 
-#: module_dock.js:894
+#: module_dock.js:915
 msgid "Quit"
 msgstr ""
 
-#: module_dock.js:1874
+#: module_dock.js:1910
 msgid "Show Apps"
 msgstr ""
 
-#: module_dock.js:1924
+#: module_dock.js:1960
 msgid "Trash"
 msgstr ""
 
-#: module_dock.js:1974
+#: module_dock.js:2010
 msgid "Empty Trash"
 msgstr ""
 
-#: module_dock.js:2349 module_dock.js:2436
+#: module_dock.js:2384 module_dock.js:2471
 msgid "(Untitled Window)"
 msgstr ""
 
-#: module_dock.js:2493
+#: module_dock.js:2528
 msgid "[No Thumbnail]"
 msgstr ""
 

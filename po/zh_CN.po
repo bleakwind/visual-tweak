@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 02:59+0800\n"
-"PO-Revision-Date: 2026-12-28 03:15+0800\n"
+"POT-Creation-Date: 2026-12-28 18:10+0800\n"
+"PO-Revision-Date: 2026-12-28 18:26+0800\n"
 "Last-Translator: Rick Wu <bleakwind@qq.com>\n"
 "Language-Team: Chinese (simplified) <i18n-zh@googlegroups.com>\n"
 "Language: zh_CN\n"
@@ -441,39 +441,39 @@ msgstr "Visual Tweak 可定制 GNOME Shell 的一些显示效果"
 msgid "Homepage"
 msgstr "主页"
 
-#: module_dock.js:880
+#: module_dock.js:901
 msgid "New Window"
 msgstr "新建窗口"
 
-#: module_dock.js:886
+#: module_dock.js:907
 msgid "Unpin"
 msgstr "取消固定"
 
-#: module_dock.js:886
+#: module_dock.js:907
 msgid "Pin"
 msgstr "固定"
 
-#: module_dock.js:894
+#: module_dock.js:915
 msgid "Quit"
 msgstr "退出"
 
-#: module_dock.js:1874
+#: module_dock.js:1910
 msgid "Show Apps"
 msgstr "显示应用"
 
-#: module_dock.js:1924
+#: module_dock.js:1960
 msgid "Trash"
 msgstr "回收站"
 
-#: module_dock.js:1974
+#: module_dock.js:2010
 msgid "Empty Trash"
 msgstr "清空回收站"
 
-#: module_dock.js:2349 module_dock.js:2436
+#: module_dock.js:2384 module_dock.js:2471
 msgid "(Untitled Window)"
 msgstr "(无标题窗口)"
 
-#: module_dock.js:2493
+#: module_dock.js:2528
 msgid "[No Thumbnail]"
 msgstr "[无缩略图]"
 

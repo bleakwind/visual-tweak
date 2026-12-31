@@ -1,7 +1,7 @@
 /* vim: set expandtab tabstop=4 softtabstop=4 shiftwidth=4: */
 /**
  * +-------------------------------------------------------------------------+
- * | $Id: module_appmenu.js 2026-12-28 02:56:17 Bleakwind Exp $              |
+ * | $Id: module_appmenu.js 2026-12-30 17:58:07 Bleakwind Exp $              |
  * +-------------------------------------------------------------------------+
  * | Copyright (c) 2008-2026 Bleakwind(Rick Wu).                             |
  * +-------------------------------------------------------------------------+
@@ -21,6 +21,7 @@ import Clutter from 'gi://Clutter';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import * as PanelMenu from 'resource:///org/gnome/shell/ui/panelMenu.js';
 import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
+import * as LoginManager from 'resource:///org/gnome/shell/misc/loginManager.js';
 import { gettext as _ } from 'resource:///org/gnome/shell/extensions/extension.js';
 
 const PROXY_MENU_NAME = 'visual-tweak-appmenu';
@@ -51,6 +52,13 @@ export class ModuleAppmenu {
         this._installedChangedId = null;
         this._themeChangedId = null;
         this._appmenuShowEnableChangedId = null;
+
+        this._loginManager = null;
+        this._sleepResumeId = null;
+        this._sessionModeUpdatedId = null;
+        this._repositionId = null;
+        this._leftBoxChildAddedId = null;
+        this._repositioning = false;
     }
 
     enable() {
@@ -73,6 +81,8 @@ export class ModuleAppmenu {
         const kbIndex = Main.sessionMode.panel.left.indexOf('activities');
         const index = kbIndex >= 0 ? kbIndex + 1 : 0;
         Main.panel.addToStatusArea(PROXY_MENU_NAME, this._button, index, 'left');
+
+        this._queueReposition(0);
 
         this._appmenuShowEnableChangedId = this._settings.connect(
             'changed::appmenu-show-enable', () => {
@@ -111,7 +121,101 @@ export class ModuleAppmenu {
             }
         });
 
+        // suspend/resume
+        this._loginManager = LoginManager.getLoginManager();
+        if (this._loginManager) {
+            this._sleepResumeId = this._loginManager.connect(
+                'prepare-for-sleep',
+                (_lm, aboutToSuspend) => {
+                    if (!aboutToSuspend) {
+                        this._queueReposition(1000);
+                    }
+                });
+        }
+
+        // lock/unlock
+        this._sessionModeUpdatedId = Main.sessionMode.connect(
+            'updated', () => {
+                if (!Main.sessionMode.isLocked) {
+                    this._queueReposition(0);
+                }
+            });
+
+        // panel-rebuild listeners
+        const leftBox = Main.panel._leftBox;
+        if (leftBox) {
+            this._leftBoxChildAddedId = leftBox.connect(
+                'child-added', () => {
+                    if (this._repositioning) {
+                        return;
+                    }
+                    this._reposition();
+                });
+        }
+
         this._rebuild();
+    }
+
+    _queueReposition(delayMs) {
+        if (this._repositionId) {
+            GLib.source_remove(this._repositionId);
+        }
+        this._repositionId = GLib.timeout_add(
+            GLib.PRIORITY_DEFAULT, delayMs, () => {
+                this._repositionId = null;
+                this._reposition();
+                return GLib.SOURCE_REMOVE;
+            });
+    }
+
+    _reposition() {
+        if (!this._button || !this._button.container) {
+            return;
+        }
+        const leftBox = Main.panel._leftBox;
+        if (!leftBox) {
+            return;
+        }
+
+        if (Main.sessionMode.isLocked || Main.overview?.visible) {
+            this._queueReposition(500);
+            return;
+        }
+
+        const container = this._button.container;
+        const children = leftBox.get_children();
+        const myIndex = children.indexOf(container);
+        if (myIndex < 0) {
+            return;
+        }
+
+        // The activities indicator may not be back in the box while the panel
+        // is still being rebuilt; do nothing in that case.
+        const indicator = Main.panel.statusArea['activities'];
+        if (!indicator?.container) {
+            return;
+        }
+        const physical = children.indexOf(indicator.container);
+        if (physical < 0) {
+            return;
+        }
+
+        // Left box children are LTR; place the proxy right after activities.
+        const targetIndex = (myIndex < physical)
+            ? physical
+            : physical + 1;
+
+        if (myIndex === targetIndex) {
+            return;
+        }
+
+        this._repositioning = true;
+        const parent = container.get_parent();
+        if (parent) {
+            parent.remove_child(container);
+        }
+        leftBox.insert_child_at_index(container, targetIndex);
+        this._repositioning = false;
     }
 
     _applyVisibility() {
@@ -456,6 +560,27 @@ export class ModuleAppmenu {
     }
 
     disable() {
+        if (this._repositionId) {
+            GLib.source_remove(this._repositionId);
+            this._repositionId = null;
+        }
+        if (this._leftBoxChildAddedId) {
+            const leftBox = Main.panel?._leftBox;
+            if (leftBox) {
+                leftBox.disconnect(this._leftBoxChildAddedId);
+            }
+            this._leftBoxChildAddedId = null;
+        }
+        if (this._sessionModeUpdatedId) {
+            Main.sessionMode.disconnect(this._sessionModeUpdatedId);
+            this._sessionModeUpdatedId = null;
+        }
+        if (this._sleepResumeId && this._loginManager) {
+            this._loginManager.disconnect(this._sleepResumeId);
+            this._sleepResumeId = null;
+        }
+        this._loginManager = null;
+
         if (this._rebuildIdleId) {
             GLib.Source.remove(this._rebuildIdleId);
             this._rebuildIdleId = 0;

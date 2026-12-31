@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 18:10+0800\n"
-"PO-Revision-Date: 2026-12-28 18:26+0800\n"
+"POT-Creation-Date: 2026-12-30 21:45+0800\n"
+"PO-Revision-Date: 2026-12-30 21:59+0800\n"
 "Last-Translator: Rick Wu <bleakwind@qq.com>\n"
 "Language-Team: Chinese (simplified) <i18n-zh@googlegroups.com>\n"
 "Language: zh_CN\n"
@@ -40,7 +40,7 @@ msgstr "时钟"
 msgid "Appmenu"
 msgstr "菜单"
 
-#: prefs.js:87 module_proxy.js:367
+#: prefs.js:87 module_proxy.js:471
 msgid "Proxy"
 msgstr "代理"
 
@@ -477,22 +477,22 @@ msgstr "(无标题窗口)"
 msgid "[No Thumbnail]"
 msgstr "[无缩略图]"
 
-#: module_appmenu.js:63
+#: module_appmenu.js:71
 msgid "Apps"
 msgstr "应用"
 
-#: module_appmenu.js:212
+#: module_appmenu.js:316
 msgid "Favorites"
 msgstr "收藏"
 
-#: module_proxy.js:425
+#: module_proxy.js:529
 msgid "Settings"
 msgstr "设置"
 
-#: module_proxy.js:535
+#: module_proxy.js:639
 msgid "Manual"
 msgstr "手动"
 
-#: module_proxy.js:537
+#: module_proxy.js:641
 msgid "Auto"
 msgstr "自动"

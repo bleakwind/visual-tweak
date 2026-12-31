@@ -1,7 +1,7 @@
 /* vim: set expandtab tabstop=4 softtabstop=4 shiftwidth=4: */
 /**
  * +-------------------------------------------------------------------------+
- * | $Id: module_proxy.js 2026-12-28 02:36:36 Bleakwind Exp $                |
+ * | $Id: module_proxy.js 2026-12-30 17:57:28 Bleakwind Exp $                |
  * +-------------------------------------------------------------------------+
  * | Copyright (c) 2008-2026 Bleakwind(Rick Wu).                             |
  * +-------------------------------------------------------------------------+
@@ -20,6 +20,7 @@ import Clutter from 'gi://Clutter';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import * as PanelMenu from 'resource:///org/gnome/shell/ui/panelMenu.js';
 import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
+import * as LoginManager from 'resource:///org/gnome/shell/misc/loginManager.js';
 import { gettext as _ } from 'resource:///org/gnome/shell/extensions/extension.js';
 
 const PROXY_SCHEMA = 'org.gnome.system.proxy';
@@ -119,6 +120,13 @@ export class ModuleProxy {
         this._panelFgEnableChangedId = null;
         this._panelFgColorChangedId = null;
 
+        this._loginManager = null;
+        this._sleepResumeId = null;
+        this._sessionModeUpdatedId = null;
+        this._repositionId = null;
+        this._rightBoxChildAddedId = null;
+        this._repositioning = false;
+
         this._iconCache = new Map();
         this._menuIconCache = new Map();
     }
@@ -165,6 +173,8 @@ export class ModuleProxy {
         const kbIndex = Main.sessionMode.panel.right.indexOf('keyboard');
         const index = kbIndex >= 0 ? kbIndex + 1 : 0;
         Main.panel.addToStatusArea(PROXY_MENU_NAME, this._button, index, 'right');
+
+        this._queueReposition(0);
 
         this._showEnableChangedId = this._settings.connect(
             'changed::proxy-show-enable', () => this._applyVisibility());
@@ -213,12 +223,106 @@ export class ModuleProxy {
             });
         }
 
+        // suspend/resume
+        this._loginManager = LoginManager.getLoginManager();
+        if (this._loginManager) {
+            this._sleepResumeId = this._loginManager.connect(
+                'prepare-for-sleep',
+                (_lm, aboutToSuspend) => {
+                    if (!aboutToSuspend) {
+                        this._queueReposition(1000);
+                    }
+                });
+        }
+
+        // lock/unlock
+        this._sessionModeUpdatedId = Main.sessionMode.connect(
+            'updated', () => {
+                if (!Main.sessionMode.isLocked) {
+                    this._queueReposition(0);
+                }
+            });
+
+        // panel-rebuild listeners
+        const rightBox = Main.panel._rightBox;
+        if (rightBox) {
+            this._rightBoxChildAddedId = rightBox.connect(
+                'child-added', () => {
+                    if (this._repositioning) {
+                        return;
+                    }
+                    this._reposition();
+                });
+        }
+
         if (this._settings.get_boolean('proxy-show-enable')) {
             this._syncModeFromExtension();
             this._syncManualSettings();
             this._syncAutoSettings();
         }
         this._syncFromSettings();
+    }
+
+    _queueReposition(delayMs) {
+        if (this._repositionId) {
+            GLib.source_remove(this._repositionId);
+        }
+        this._repositionId = GLib.timeout_add(
+            GLib.PRIORITY_DEFAULT, delayMs, () => {
+                this._repositionId = null;
+                this._reposition();
+                return GLib.SOURCE_REMOVE;
+            });
+    }
+
+    _reposition() {
+        if (!this._button || !this._button.container) {
+            return;
+        }
+        const rightBox = Main.panel._rightBox;
+        if (!rightBox) {
+            return;
+        }
+
+        if (Main.sessionMode.isLocked || Main.overview?.visible) {
+            this._queueReposition(500);
+            return;
+        }
+
+        const container = this._button.container;
+        const children = rightBox.get_children();
+        const myIndex = children.indexOf(container);
+        if (myIndex < 0) {
+            return;
+        }
+
+        // The keyboard indicator may not be back in the box while the panel
+        // is still being rebuilt; do nothing in that case.
+        const indicator = Main.panel.statusArea['keyboard'];
+        if (!indicator?.container) {
+            return;
+        }
+        const physical = children.indexOf(indicator.container);
+        if (physical < 0) {
+            return;
+        }
+
+        // Right box children are LTR; place the proxy right after keyboard.
+        const targetIndex = (myIndex < physical)
+            ? physical
+            : physical + 1;
+
+        if (myIndex === targetIndex) {
+            return;
+        }
+
+        this._repositioning = true;
+        const parent = container.get_parent();
+        if (parent) {
+            parent.remove_child(container);
+        }
+        rightBox.insert_child_at_index(container, targetIndex);
+        this._repositioning = false;
     }
 
     _colorToHex(color) {
@@ -547,6 +651,27 @@ export class ModuleProxy {
     }
 
     disable() {
+        if (this._repositionId) {
+            GLib.source_remove(this._repositionId);
+            this._repositionId = null;
+        }
+        if (this._rightBoxChildAddedId) {
+            const rightBox = Main.panel?._rightBox;
+            if (rightBox) {
+                rightBox.disconnect(this._rightBoxChildAddedId);
+            }
+            this._rightBoxChildAddedId = null;
+        }
+        if (this._sessionModeUpdatedId) {
+            Main.sessionMode.disconnect(this._sessionModeUpdatedId);
+            this._sessionModeUpdatedId = null;
+        }
+        if (this._sleepResumeId && this._loginManager) {
+            this._loginManager.disconnect(this._sleepResumeId);
+            this._sleepResumeId = null;
+        }
+        this._loginManager = null;
+
         if (this._themeChangedId) {
             const themeContext = St.ThemeContext.get_for_stage(global.stage);
             if (themeContext) {

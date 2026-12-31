@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 18:10+0800\n"
+"POT-Creation-Date: 2026-12-30 21:45+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -41,7 +41,7 @@ msgstr ""
 msgid "Appmenu"
 msgstr ""
 
-#: prefs.js:87 module_proxy.js:367
+#: prefs.js:87 module_proxy.js:471
 msgid "Proxy"
 msgstr ""
 
@@ -478,22 +478,22 @@ msgstr ""
 msgid "[No Thumbnail]"
 msgstr ""
 
-#: module_appmenu.js:63
+#: module_appmenu.js:71
 msgid "Apps"
 msgstr ""
 
-#: module_appmenu.js:212
+#: module_appmenu.js:316
 msgid "Favorites"
 msgstr ""
 
-#: module_proxy.js:425
+#: module_proxy.js:529
 msgid "Settings"
 msgstr ""
 
-#: module_proxy.js:535
+#: module_proxy.js:639
 msgid "Manual"
 msgstr ""
 
-#: module_proxy.js:537
+#: module_proxy.js:641
 msgid "Auto"
 msgstr ""
